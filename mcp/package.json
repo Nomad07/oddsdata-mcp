@@ -1,6 +1,6 @@
 {
   "name": "oddsdata-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only prediction market data for AI models, over MCP (stdio).",
   "license": "MIT",
   "homepage": "https://www.oddsdata.app",
@@ -46,5 +46,6 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "typescript": "^5.9.3"
-  }
+  },
+  "mcpName": "io.github.Nomad07/oddsdata-mcp"
 }

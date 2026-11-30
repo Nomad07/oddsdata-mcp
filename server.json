@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Nomad07/oddsdata-mcp",
+  "title": "Odds Data",
+  "description": "MCP server providing public Polymarket prediction market data for AI agents.",
+  "repository": {
+    "url": "https://github.com/Nomad07/oddsdata-mcp",
+    "source": "github",
+    "subfolder": "mcp"
+  },
+  "websiteUrl": "https://www.oddsdata.app/docs/mcp",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "oddsdata-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

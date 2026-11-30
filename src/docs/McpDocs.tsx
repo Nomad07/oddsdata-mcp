@@ -1,4 +1,4 @@
-import { A, C, Callout, CodeBlock, KV, List, PageHeader, P, Section, Sub } from '@/docs/components';
+﻿import { A, C, Callout, CodeBlock, KV, List, PageHeader, P, Section, Sub } from '@/docs/components';
 import { ClientsSection, CLIENT_NAV } from '@/docs/ClientsSection';
 import { DocsShell, type NavItem } from '@/docs/DocsShell';
 import { ToolsSection } from '@/docs/ToolsSection';
@@ -9,7 +9,7 @@ bun install
 bun run build
 node dist/index.js`;
 
-const READY_LINE = `[oddsdata] info: oddsdata 0.1.0 running on stdio (read-only)`;
+const READY_LINE = `[oddsdata] info: oddsdata 0.1.1 running on stdio (read-only)`;
 
 export const MCP_SECTIONS: NavItem[] = [
   { id: 'overview', label: 'Overview' },
