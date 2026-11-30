@@ -1,6 +1,6 @@
 ---
 name: odds-data
-description: Use the Odds Data MCP server to answer questions about public Polymarket prediction markets. Search markets by topic, look up a market by ID or slug, review historical probability changes, find currently high-volume markets, and compare several markets. Read-only: no trading, wallets or account data. Use when the user asks about prediction market odds, probabilities, volume, or how a market has moved.
+description: 'Use the Odds Data MCP server to answer questions about public Polymarket prediction markets. Search markets by topic, look up a market by ID or slug, review historical probability changes, find currently high-volume markets, and compare several markets. Read-only: no trading, wallets or account data. Use when the user asks about prediction market odds, probabilities, volume, or how a market has moved.'
 ---
 
 # Odds Data
