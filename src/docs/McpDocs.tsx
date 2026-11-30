@@ -1,4 +1,4 @@
-﻿import { A, C, Callout, CodeBlock, KV, List, PageHeader, P, Section, Sub } from '@/docs/components';
+import { A, C, Callout, CodeBlock, KV, List, PageHeader, P, Section, Sub } from '@/docs/components';
 import { ClientsSection, CLIENT_NAV } from '@/docs/ClientsSection';
 import { DocsShell, type NavItem } from '@/docs/DocsShell';
 import { ToolsSection } from '@/docs/ToolsSection';

@@ -1,4 +1,4 @@
-﻿import { McpServer } from '@modelcontextprotocol/server';
+import { McpServer } from '@modelcontextprotocol/server';
 import { registerCompareMarkets } from './tools/compareMarkets.js';
 import { registerGetMarket } from './tools/getMarket.js';
 import { registerGetMarketHistory } from './tools/getMarketHistory.js';
