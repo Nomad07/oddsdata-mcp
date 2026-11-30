@@ -2,7 +2,7 @@
 
 # Odds Data
 
-**Prediction market data for AI agents.**
+**Prediction market data for AI models.**
 
 Odds Data is a read-only MCP server for accessing public Polymarket prediction market data. It gives AI assistants structured access to market discovery, details, historical probabilities, trending markets and outcome comparisons.
 

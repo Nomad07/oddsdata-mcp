@@ -16,7 +16,7 @@ function upsert(selector: string, create: () => HTMLElement): HTMLElement {
   return element;
 }
 
-/** Point og:title and og:description at the current page's title and description. Returns a function that restores them. */
+/** Point og:title and og:description at the current page's title and description (and drop the home-page Twitter text). Returns a function that restores them. */
 export function applySocialText(title: string, description: string): () => void {
   const set = (property: string, value: string): (() => void) => {
     const meta = upsert(`meta[property="${property}"]`, () => {
@@ -32,9 +32,14 @@ export function applySocialText(title: string, description: string): () => void 
   };
   const restoreTitle = set('og:title', title);
   const restoreDescription = set('og:description', description);
+  // The static home-page twitter:title/description in index.html must not leak onto other pages: remove them so
+  // Twitter falls back to this page's own og:title and og:description.
+  const removed = [...document.head.querySelectorAll('meta[name="twitter:title"], meta[name="twitter:description"]')];
+  removed.forEach((el) => el.remove());
   return () => {
     restoreTitle();
     restoreDescription();
+    removed.forEach((el) => document.head.appendChild(el));
   };
 }
 
