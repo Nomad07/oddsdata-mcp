@@ -1,0 +1,6 @@
+/            /index.html  200
+/docs        /index.html  200
+/docs/       /index.html  200
+/docs/mcp    /index.html  200
+/docs/mcp/   /index.html  200
+/*           /404.html    404

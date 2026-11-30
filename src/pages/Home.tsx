@@ -1,0 +1,29 @@
+import { ShieldCheck } from 'lucide-react';
+import { DocsLinks } from '@/components/DocsLinks';
+import { InstallTerminal } from '@/components/InstallTerminal';
+import { SITE } from '@/config/site';
+
+/** One central card, the same surface NFT Data uses for its main block. */
+export function Home() {
+  return (
+    <section
+      aria-label="Install the Odds Data MCP server"
+      className="animate-rise rounded-[14px] border border-line-raised bg-surface p-[22px] shadow-[0_1px_3px_rgb(0_0_0/0.35),0_0_0_1px_var(--color-line)]"
+    >
+      <p className="text-[13.5px] leading-relaxed text-pretty text-ink-2">{SITE.description}</p>
+
+      <p className="mt-3 mb-[18px] flex items-center gap-2 text-[13.5px] leading-relaxed text-muted">
+        <ShieldCheck className="size-4 shrink-0 text-success" aria-hidden="true" />
+        {SITE.notice}
+      </p>
+
+      <InstallTerminal />
+
+      <div className="mt-[18px] border-t border-line pt-1">
+        <DocsLinks />
+      </div>
+
+      <p className="mt-1 text-[11px] leading-normal text-pretty text-subtle opacity-70">{SITE.disclaimer}</p>
+    </section>
+  );
+}

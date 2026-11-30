@@ -1,0 +1,51 @@
+{
+  "name": "oddsdata-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only prediction market data for AI models, over MCP (stdio).",
+  "license": "MIT",
+  "homepage": "https://www.oddsdata.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Nomad07/oddsdata-mcp.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Nomad07/oddsdata-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "polymarket",
+    "prediction-markets",
+    "ai",
+    "read-only"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "oddsdata-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "tsc -p tsconfig.json && node --test \"scripts/*.test.mjs\"",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@polymarket/client": "0.20.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}
