@@ -47,6 +47,7 @@ test('formatMarket: prices, price changes, volume and liquidity are numbers; abs
   assert.deepEqual(view.priceChange, { '1h': 0.005, '1d': -0.03, '1w': 0.1, '1m': null, '1y': null });
   // volumeNum / liquidityNum take precedence over the string fields when present.
   assert.deepEqual(view.volume, { total: 1200, last24h: 300, last1w: 700, last1m: 1100, last1y: 1200 });
+  assert.equal(view.volumeCurrency, 'USD');
   assert.equal(view.liquidity, 55);
 });
 
@@ -109,6 +110,7 @@ test('formatEvent: summarises an event and counts its markets', () => {
     category: null,
     active: true,
     closed: false,
+    volumeCurrency: 'USD',
     volume24h: 12.5,
     volume: 100,
     liquidity: null,

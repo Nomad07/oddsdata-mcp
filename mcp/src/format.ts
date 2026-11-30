@@ -52,6 +52,7 @@ export interface MarketView {
     '1m': number | null;
     '1y': number | null;
   };
+  volumeCurrency: 'USD';
   volume: {
     total: number | null;
     last24h: number | null;
@@ -103,6 +104,7 @@ export function formatMarket(m: Market, options: { detail?: boolean } = {}): Mar
       '1m': num(m.prices.oneMonthPriceChange),
       '1y': num(m.prices.oneYearPriceChange),
     },
+    volumeCurrency: 'USD',
     volume: {
       total: num(m.metrics.volumeNum ?? m.metrics.volume),
       last24h: num(m.metrics.volume24hr),
@@ -128,6 +130,7 @@ export interface EventView {
   category: string | null;
   active: boolean | null;
   closed: boolean | null;
+  volumeCurrency: 'USD';
   volume24h: number | null;
   volume: number | null;
   liquidity: number | null;
@@ -142,6 +145,7 @@ export function formatEvent(e: Event): EventView {
     category: pick(e.category),
     active: pick(e.state.active),
     closed: pick(e.state.closed),
+    volumeCurrency: 'USD',
     volume24h: num(e.metrics.volume24hr),
     volume: num(e.metrics.volume),
     liquidity: num(e.metrics.liquidity),
