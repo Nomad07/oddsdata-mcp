@@ -34,7 +34,7 @@ export interface DocLink {
 
 /** Documentation lives on a separate second page, not on the landing page. */
 export const DOCS_LINKS: readonly DocLink[] = [
-  { label: 'Documentation', href: '/docs' },
+  { label: 'GitHub', href: 'https://github.com/Nomad07/oddsdata-mcp' },
   { label: 'npm', href: NPM_URL },
   { label: 'MCP Server', href: '/docs/mcp' },
 ];
