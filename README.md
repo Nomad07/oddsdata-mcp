@@ -2,11 +2,9 @@
 
 # Odds Data
 
-**Prediction market data for AI models.**
+**Prediction market data for AI agents.**
 
-Odds Data is a read-only [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives AI assistants access to public [Polymarket](https://polymarket.com) prediction market data. It has no wallet, no trading and no account access.
-
-The repository also includes an [Agent Skill](https://github.com/Nomad07/oddsdata-mcp/blob/main/skills/odds-data/SKILL.md) that guides AI agents in choosing the right Odds Data tool and reading its results.
+Odds Data is a read-only MCP server for accessing public Polymarket prediction market data. It gives AI assistants structured access to market discovery, details, historical probabilities, trending markets and outcome comparisons.
 
 > **Independent project.** Odds Data is not affiliated with or endorsed by Polymarket.
 
