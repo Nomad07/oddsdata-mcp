@@ -1,10 +1,11 @@
 import { SITE } from '@/config/site';
 import type { RouteName } from '@/routes';
 
-/** Canonical path per route. `/docs` and `/docs/mcp` are the same page, so both canonicalise to `/docs/mcp`. */
+/** Canonical path per route (trailing-slash variants canonicalise to these). */
 const CANONICAL_PATH: Record<Exclude<RouteName, 'not-found'>, string> = {
   home: '/',
-  docs: '/docs/mcp',
+  docs: '/docs',
+  'mcp-docs': '/docs/mcp',
 };
 
 function upsert(selector: string, create: () => HTMLElement): HTMLElement {

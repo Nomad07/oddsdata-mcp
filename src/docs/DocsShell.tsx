@@ -11,22 +11,29 @@ export interface NavItem {
   children?: NavItem[];
 }
 
+/** Which documentation page is being shown; drives the active state in the top bar and sidebar. */
+export type DocsPage = 'docs' | 'mcp';
+
 interface DocsShellProps {
+  page: DocsPage;
   title: string;
   description: string;
   sections: NavItem[];
   children: ReactNode;
 }
 
-const PAGE_LINKS = [{ key: 'mcp', href: '/docs/mcp', label: 'MCP Server' }];
+const PAGE_LINKS: Array<{ key: DocsPage; href: string; label: string }> = [
+  { key: 'docs', href: '/docs', label: 'Overview' },
+  { key: 'mcp', href: '/docs/mcp', label: 'MCP Server' },
+];
 
-const TOP_NAV: Array<{ label: string; href: string; page?: string; external?: boolean }> = [
+const TOP_NAV: Array<{ label: string; href: string; page?: DocsPage; external?: boolean }> = [
+  { label: 'Docs', href: '/docs', page: 'docs' },
   { label: 'MCP', href: '/docs/mcp', page: 'mcp' },
   ...(SOCIAL_LINKS.github ? [{ label: 'GitHub', href: SOCIAL_LINKS.github, external: true }] : []),
   { label: 'Home', href: '/' },
 ];
 
-const CURRENT_PAGE = 'mcp';
 
 /** True at the desktop breakpoint, where the content pane (not the window) scrolls. */
 function useDesktop(): boolean {
@@ -133,7 +140,7 @@ function SectionNav({ sections, active, onNavigate }: { sections: NavItem[]; act
   );
 }
 
-export function DocsShell({ title, description, sections, children }: DocsShellProps) {
+export function DocsShell({ page, title, description, sections, children }: DocsShellProps) {
   useDocumentMeta(title, description);
   const desktop = useDesktop();
   const pane = useRef<HTMLDivElement>(null);
@@ -170,18 +177,18 @@ export function DocsShell({ title, description, sections, children }: DocsShellP
     <div className="adoc-root">
       <header className="adoc-top">
         <div className="adoc-top-inner">
-          <a className="adoc-brand" href="/docs/mcp" aria-label={`${SITE.name} documentation`}>
+          <a className="adoc-brand" href="/docs" aria-label={`${SITE.name} documentation`}>
             <img src="/favicon.svg" alt="" width={24} height={24} />
             <span className="adoc-brand-name">{SITE.name}</span>
-            <span className="adoc-brand-tag">MCP</span>
+            <span className="adoc-brand-tag">{page === 'mcp' ? 'MCP' : 'Docs'}</span>
           </a>
           <nav className="adoc-nav" aria-label="Documentation">
             {TOP_NAV.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
-                className={item.page === CURRENT_PAGE ? 'is-active' : undefined}
-                aria-current={item.page === CURRENT_PAGE ? 'page' : undefined}
+                className={item.page === page ? 'is-active' : undefined}
+                aria-current={item.page === page ? 'page' : undefined}
                 {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
                 {item.label}
@@ -200,8 +207,8 @@ export function DocsShell({ title, description, sections, children }: DocsShellP
               <a
                 key={p.key}
                 href={p.href}
-                className={p.key === CURRENT_PAGE ? 'is-active' : undefined}
-                aria-current={p.key === CURRENT_PAGE ? 'page' : undefined}
+                className={p.key === page ? 'is-active' : undefined}
+                aria-current={p.key === page ? 'page' : undefined}
               >
                 {p.label}
               </a>

@@ -38,7 +38,7 @@ const DESCRIPTION =
 
 export function McpDocs() {
   return (
-    <DocsShell title={TITLE} description={DESCRIPTION} sections={MCP_SECTIONS}>
+    <DocsShell page="mcp" title={TITLE} description={DESCRIPTION} sections={MCP_SECTIONS}>
       <PageHeader eyebrow="MCP documentation" title="Odds Data MCP">
         <P>
           Odds Data brings Polymarket prediction market data to AI assistants through five tools. It is a standard Model Context Protocol
