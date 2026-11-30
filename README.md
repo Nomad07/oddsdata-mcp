@@ -1,3 +1,5 @@
+![OddsData - Prediction market data for AI models](public/odds-data-banner.png)
+
 # Odds Data
 
 **Prediction market data for AI models.**
