@@ -16,6 +16,28 @@ function upsert(selector: string, create: () => HTMLElement): HTMLElement {
   return element;
 }
 
+/** Point og:title and og:description at the current page's title and description. Returns a function that restores them. */
+export function applySocialText(title: string, description: string): () => void {
+  const set = (property: string, value: string): (() => void) => {
+    const meta = upsert(`meta[property="${property}"]`, () => {
+      const el = document.createElement('meta');
+      el.setAttribute('property', property);
+      return el;
+    });
+    const previous = meta.getAttribute('content');
+    meta.setAttribute('content', value);
+    return () => {
+      if (previous !== null) meta.setAttribute('content', previous);
+    };
+  };
+  const restoreTitle = set('og:title', title);
+  const restoreDescription = set('og:description', description);
+  return () => {
+    restoreTitle();
+    restoreDescription();
+  };
+}
+
 /** Keep `<link rel="canonical">` and `og:url` in step with the page being shown. Unknown pages get neither. */
 export function applyCanonical(route: RouteName): void {
   const canonical = upsert('link[rel="canonical"]', () => {

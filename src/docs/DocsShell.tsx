@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Footer } from '@/components/Footer';
 import { ExternalMark } from '@/docs/components';
 import { SITE, SOCIAL_LINKS } from '@/config/site';
+import { applySocialText } from '@/seo';
 import '@/docs/docs.css';
 
 export interface NavItem {
@@ -103,7 +104,9 @@ function useDocumentMeta(title: string, description: string): void {
     }
     const previousDescription = meta.content;
     meta.content = description;
+    const restoreSocial = applySocialText(title, description);
     return () => {
+      restoreSocial();
       document.title = previousTitle;
       if (created) meta.remove();
       else meta.content = previousDescription;

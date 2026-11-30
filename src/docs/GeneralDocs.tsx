@@ -26,7 +26,7 @@ const DISCOVERY_ROWS = [
 export function GeneralDocs() {
   return (
     <DocsShell page="docs" title={TITLE} description={DESCRIPTION} sections={SECTIONS}>
-      <PageHeader eyebrow="Documentation" title="Odds Data">
+      <PageHeader eyebrow="Documentation" title="Odds Data Documentation">
         <P>
           Prediction market data for AI models and agents. Odds Data gives an AI assistant read-only access to public Polymarket
           prediction market data: it can search markets, read their prices and history, find what is trending and compare markets.
