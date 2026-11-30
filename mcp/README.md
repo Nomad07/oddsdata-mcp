@@ -4,7 +4,7 @@
 
 **Prediction market data for AI models.**
 
-Odds Data is a read-only MCP server for accessing public Polymarket prediction market data. It gives AI assistants structured access to market discovery, details, historical probabilities, trending markets and outcome comparisons.
+Odds Data is an MCP server for AI models and agents to access public Polymarket prediction market data. It provides structured access to market discovery, details, historical probabilities, trending markets and outcome comparisons.
 
 > **Independent project.** Odds Data is not affiliated with or endorsed by Polymarket.
 
