@@ -1,4 +1,4 @@
-![OddsData - Prediction market data for AI models](public/odds-data-banner.png)
+![OddsData - Prediction market data for AI models](https://raw.githubusercontent.com/Nomad07/oddsdata-mcp/main/public/odds-data-banner.png)
 
 # Odds Data
 
