@@ -9,7 +9,7 @@ bun install
 bun run build
 node dist/index.js`;
 
-const READY_LINE = `[oddsdata] info: oddsdata 0.1.1 running on stdio (read-only)`;
+const READY_LINE = `[oddsdata] info: oddsdata 0.1.2 running on stdio (read-only)`;
 
 export const MCP_SECTIONS: NavItem[] = [
   { id: 'overview', label: 'Overview' },

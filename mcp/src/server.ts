@@ -6,7 +6,7 @@ import { registerGetTrendingMarkets } from './tools/getTrendingMarkets.js';
 import { registerSearchMarkets } from './tools/searchMarkets.js';
 
 export const SERVER_NAME = 'oddsdata';
-export const SERVER_VERSION = '0.1.1';
+export const SERVER_VERSION = '0.1.2';
 
 /** Build the MCP server with all read-only tools registered. Cheap to call. */
 export function createServer(): McpServer {
