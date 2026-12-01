@@ -6,7 +6,7 @@
 export const SITE = {
   name: 'Odds Data',
   tagline: 'Prediction market data for AI models',
-  description: 'Search markets, explore market details, track historical probabilities, discover trending markets and compare outcomes.',
+  description: 'Explore Polymarket markets and events, inspect order books, prices, spreads and recent trades, track historical probabilities and open interest, discover market holders and trending markets, and compare outcomes.',
   notice: 'Read-only · No trading · No wallet',
   disclaimer: 'Independent project. Not affiliated with or endorsed by Polymarket.',
   copyrightYear: 2026,

@@ -4,17 +4,19 @@
 
 **Prediction market data for AI models.**
 
-Odds Data is an MCP server for AI models and agents to access public Polymarket prediction market data. It provides structured access to market discovery, details, historical probabilities, trending markets and outcome comparisons.
+Odds Data is an MCP server for AI models and agents to access public Polymarket prediction market data. It provides structured access to market and event discovery, details, historical probabilities, trending markets, outcome comparisons, order books, live prices, spreads, open interest, top holders and recent public trades.
 
 > **Independent project.** Odds Data is not affiliated with or endorsed by Polymarket.
 
 ## Features
 
-- Search prediction markets by text.
+- Search prediction markets and events by text.
 - Retrieve market details by ID or slug.
 - Retrieve price history for the yes or no outcome of a market.
 - Find the markets trading the most volume right now.
 - Compare several markets side by side.
+- Read the live order book, midpoint, best bid and ask, spread and last trade price of a market.
+- See open interest, the top holders of a market and recent public trades.
 - No API key or account credentials required.
 
 ## MCP tools
@@ -28,6 +30,14 @@ All tools are read-only. Prices are numbers from 0 to 1, so the price of the yes
 | `get_market_history` | Returns price history for the `yes` or `no` outcome of a market. |
 | `get_trending_markets` | Lists open markets ranked by 24-hour volume, optionally filtered by tag. |
 | `compare_markets` | Fetches 2 to 10 markets in parallel and returns their facts side by side. Failed lookups are reported without failing the rest. |
+| `search_events` | Searches public events by text. Each event comes with its volume, open interest, tags and its busiest markets. Supports cursor pagination. |
+| `get_order_book` | Returns the order book of the yes or no outcome: bids and asks with sizes, best bid and ask, midpoint and spread. |
+| `get_market_prices` | Returns the live midpoint, best bid and best ask of the yes and no outcome for 1 to 10 markets. |
+| `get_market_spread` | Returns the bid-ask spread of the yes and no outcome for 1 to 10 markets. |
+| `get_last_trade_prices` | Returns the price and side of the latest trade in the yes and no outcome for 1 to 10 markets. |
+| `get_open_interest` | Returns open interest in USDC for 1 to 10 markets, or for all of Polymarket when no market is given. |
+| `get_market_holders` | Lists the top holders of each outcome of a market, largest first, with optional entry price and profit and loss. Supports cursor pagination. |
+| `get_public_trades` | Lists recent public trades, newest first, for one market or across Polymarket. Filter by side or size. Supports cursor pagination. |
 
 ### Parameters
 
@@ -53,6 +63,38 @@ All tools are read-only. Prices are numbers from 0 to 1, so the price of the yes
 
 **`compare_markets`**
 - `markets` (string array, required): 2 to 10 entries. Each is a numeric market ID, a market slug, or a polymarket.com URL.
+
+**`search_events`**
+- `query` (string, required): search text, 1 to 200 characters.
+- `limit` (integer, optional): maximum events to return, 1 to 25. Default 10.
+- `includeClosed` (boolean, optional): include closed or resolved events. Default `false`.
+- `maxMarketsPerEvent` (integer, optional): markets listed under each event, busiest first, 0 to 20. Default 5.
+- `cursor` (string, optional): the `nextCursor` from a previous result. Use it only with the same query.
+
+**`get_order_book`**
+- `id` or `slug`: provide exactly one.
+- `outcome` (`"yes"` or `"no"`, optional): default `"yes"`.
+- `depth` (integer, optional): price levels per side, 1 to 100. Default 10.
+
+**`get_market_prices`, `get_market_spread` and `get_last_trade_prices`**
+- `markets` (string array, required): 1 to 10 entries. Each is a numeric market ID, a market slug, or a polymarket.com URL. Failed lookups are reported without failing the rest.
+
+**`get_open_interest`**
+- `markets` (string array, optional): 1 to 10 entries, as above. Omit it for the global total.
+
+**`get_market_holders`**
+- `id` or `slug`: provide exactly one.
+- `limit` (integer, optional): holders per outcome, 1 to 50. Default 10.
+- `minShares` (number, optional): only holders with at least this many shares.
+- `includePnl` (boolean, optional): include average entry price, current value and profit and loss. Default `false`.
+- `cursor` (string, optional): the `nextCursor` from a previous result. Use it only with the same market and filters.
+
+**`get_public_trades`**
+- `id` or `slug` (optional): at most one. Omit both for the global feed.
+- `side` (`"buy"` or `"sell"`, optional).
+- `minTradeUsdc` (number, optional): only trades worth at least this many USDC.
+- `limit` (integer, optional): number of trades, 1 to 100. Default 20.
+- `cursor` (string, optional): the `nextCursor` from a previous result. Use it only with the same filters.
 
 Every result is a single JSON text block. Errors are returned with `isError: true` and a stable `error.code` (`rate_limited`, `invalid_input`, `not_found`, `unsupported_market`, `upstream_error`, `network_error`, `aborted` or `internal_error`).
 
@@ -132,7 +174,7 @@ Most of these clients (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, C
 
 Client-specific notes:
 
-- **Claude Desktop:** open Settings, Developer, Edit Config. Quit and reopen the app after saving, then check Connectors for `oddsdata` and its five tools.
+- **Claude Desktop:** open Settings, Developer, Edit Config. Quit and reopen the app after saving, then check Connectors for `oddsdata` and its thirteen tools.
 - **Claude Code:** `claude mcp add --transport stdio --scope user oddsdata -- npx -y oddsdata-mcp`. Check with `claude mcp list` or `/mcp`.
 - **VS Code (GitHub Copilot):** the same object goes in `~/.copilot/mcp-config.json` or a workspace-root `.mcp.json`. VS Code's examples add `"type": "stdio"` to the entry. `.vscode/mcp.json` (a `servers` key) belongs to VS Code's deprecated Local harness.
 - **Windsurf:** use Open MCP config file in Cascade, then refresh.
@@ -197,7 +239,7 @@ Compatibility is not limited to the clients above. Any other MCP client that can
 
 ## Limitations and scope
 
-- **Read-only.** There is no trading, order execution, wallet operations, signing, or access to private account data.
+- **Read-only.** There is no trading, order execution, wallet operations, signing, or access to private account data. No tool accepts a wallet address. Holder and trade results include the public wallet addresses and display names that Polymarket itself shows.
 - Only binary (yes/no) markets are supported. Legacy multi-outcome markets return an `unsupported_market` error and are left out of lists.
 - Odds Data returns data only. It does not generate analysis or conclusions.
 - The server runs over stdio. Clients that accept only remote HTTP MCP URLs cannot use it.

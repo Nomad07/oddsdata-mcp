@@ -21,6 +21,14 @@ const DISCOVERY_ROWS = [
   ['Review price history', 'get_market_history', 'The yes or no price over time, for windows from one hour to the full life of the market.'],
   ['Find what is trending', 'get_trending_markets', 'Open markets ranked by 24-hour trading volume, optionally filtered by category tag.'],
   ['Compare markets', 'compare_markets', 'Two to ten markets side by side, with failed lookups reported instead of failing the rest.'],
+  ['Search events', 'search_events', 'Text search over events, each with its busiest markets, volume, open interest and tags, and cursor pagination.'],
+  ['See the order book', 'get_order_book', 'The bids and asks for the yes or no outcome, with sizes, best bid and ask, midpoint and spread.'],
+  ['Get live prices', 'get_market_prices', 'Midpoint, best bid and best ask for the yes and no outcome of one to ten markets.'],
+  ['Check the spread', 'get_market_spread', 'The bid-ask spread for the yes and no outcome of one to ten markets.'],
+  ['See the last trades', 'get_last_trade_prices', 'The price and side of the latest trade in each outcome of one to ten markets.'],
+  ['Measure open interest', 'get_open_interest', 'Open interest in USDC for one to ten markets, or for all of Polymarket.'],
+  ['See who holds a market', 'get_market_holders', 'The top holders of each outcome, largest first, with optional entry price and profit and loss.'],
+  ['Follow recent trades', 'get_public_trades', 'Recent public trades for one market or all of Polymarket, filtered by side or size, with cursor pagination.'],
 ];
 
 export function GeneralDocs() {
@@ -29,7 +37,7 @@ export function GeneralDocs() {
       <PageHeader eyebrow="Documentation" title="Odds Data Documentation">
         <P>
           Prediction market data for AI models and agents. Odds Data gives an AI assistant read-only access to public Polymarket
-          prediction market data: it can search markets, read their prices and history, find what is trending and compare markets.
+          prediction market data: it can search markets and events, read their prices, order books and history, find what is trending and compare markets.
         </P>
       </PageHeader>
 
@@ -53,8 +61,8 @@ export function GeneralDocs() {
 
       <Section id="market-data" title="Market data">
         <P>
-          Every market comes back in the same shape. These are the fields Odds Data provides. A value Polymarket does not supply is{' '}
-          <C>null</C>.
+          Markets returned by <C>search_markets</C>, <C>get_market</C>, <C>get_trending_markets</C> and <C>compare_markets</C> come back in
+          the same shape. These are the fields Odds Data provides. A value Polymarket does not supply is <C>null</C>.
         </P>
         <Table
           columns={['Information', 'What you get']}
@@ -77,7 +85,7 @@ export function GeneralDocs() {
 
       <Section id="discovery" title="Market discovery">
         <P>
-          Odds Data has five capabilities for finding and reading markets. Each is an MCP tool; the MCP documentation lists every
+          Odds Data has thirteen capabilities for finding and reading markets. Each is an MCP tool; the MCP documentation lists every
           parameter and shows example calls and responses.
         </P>
         <Table columns={['What you want to do', 'Tool', 'What it does']} mono={[1]} nowrap={[0]} rows={DISCOVERY_ROWS} />
@@ -117,7 +125,8 @@ export function GeneralDocs() {
       <Section id="read-only" title="Read-only access">
         <P>
           Odds Data only reads public market data. It does not trade, place or cancel orders, or move money. It has no wallet, signing or
-          payment features and no access to private account data, and no tool accepts a wallet address or a private key. It needs no
+          payment features and no access to private account data, and no tool accepts a wallet address or a private key. Holder and trade
+          results include the public wallet addresses and display names that Polymarket itself shows. It needs no
           credentials and reads no environment variables.
         </P>
       </Section>

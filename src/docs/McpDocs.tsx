@@ -9,7 +9,7 @@ bun install
 bun run build
 node dist/index.js`;
 
-const READY_LINE = `[oddsdata] info: oddsdata 0.1.2 running on stdio (read-only)`;
+const READY_LINE = `[oddsdata] info: oddsdata 0.2.0 running on stdio (read-only)`;
 
 export const MCP_SECTIONS: NavItem[] = [
   { id: 'overview', label: 'Overview' },
@@ -24,6 +24,14 @@ export const MCP_SECTIONS: NavItem[] = [
       { id: 'get_market_history', label: 'get_market_history' },
       { id: 'get_trending_markets', label: 'get_trending_markets' },
       { id: 'compare_markets', label: 'compare_markets' },
+      { id: 'get_order_book', label: 'get_order_book' },
+      { id: 'get_market_prices', label: 'get_market_prices' },
+      { id: 'get_market_spread', label: 'get_market_spread' },
+      { id: 'get_last_trade_prices', label: 'get_last_trade_prices' },
+      { id: 'get_open_interest', label: 'get_open_interest' },
+      { id: 'get_market_holders', label: 'get_market_holders' },
+      { id: 'get_public_trades', label: 'get_public_trades' },
+      { id: 'search_events', label: 'search_events' },
       { id: 'market-object', label: 'The market object' },
       { id: 'errors', label: 'Errors' },
     ],
@@ -34,22 +42,23 @@ export const MCP_SECTIONS: NavItem[] = [
 
 const TITLE = 'MCP Documentation - Odds Data';
 const DESCRIPTION =
-  'Odds Data MCP documentation: read-only Polymarket prediction market data for AI models. Installation, client setup and the five tools.';
+  'Odds Data MCP documentation: read-only Polymarket prediction market data for AI models. Installation, client setup and the thirteen tools.';
 
 export function McpDocs() {
   return (
     <DocsShell page="mcp" title={TITLE} description={DESCRIPTION} sections={MCP_SECTIONS}>
       <PageHeader eyebrow="MCP documentation" title="Odds Data MCP">
         <P>
-          Odds Data brings Polymarket prediction market data to AI assistants through five tools. It is a standard Model Context Protocol
+          Odds Data brings Polymarket prediction market data to AI assistants through thirteen tools. It is a standard Model Context Protocol
           server that runs locally over stdio. It is read-only: there is no wallet, trading, order execution or private account access.
         </P>
       </PageHeader>
 
       <Section id="overview" title="Overview">
         <P>
-          Odds Data lets an AI model search prediction markets, look up a market, read its price history, see which markets are trending and
-          compare several markets side by side. Prices are implied probabilities from 0 to 1.
+          Odds Data lets an AI model search prediction markets and events, look up a market, read its price history, see which markets are
+          trending and compare several markets side by side. It can also read live market data: the order book, prices, spread, last
+          trades, open interest, top holders and recent public trades. Prices are implied probabilities from 0 to 1.
         </P>
         <KV
           rows={[
@@ -57,7 +66,13 @@ export function McpDocs() {
             ['Data', 'Public Polymarket prediction market data'],
             ['Access', 'Read-only. No wallet, trading, order execution or private account access'],
             ['Source', 'The official Polymarket TypeScript SDK (@polymarket/client), through its unauthenticated public client'],
-            ['Tools', <span key="t">search_markets, get_market, get_market_history, get_trending_markets, compare_markets</span>],
+            [
+              'Tools',
+              <span key="t">
+                search_markets, get_market, get_market_history, get_trending_markets, compare_markets, get_order_book, get_market_prices,
+                get_market_spread, get_last_trade_prices, get_open_interest, get_market_holders, get_public_trades, search_events
+              </span>,
+            ],
             ['Requires', 'Node.js 24 or newer'],
             ['Credentials', 'None. There are no API keys or environment variables to set'],
             ['Install', <C key="i">{INSTALL_COMMAND}</C>],
@@ -70,7 +85,8 @@ export function McpDocs() {
           ]}
         />
         <P>
-          The server never signs or sends transactions, and no tool takes a wallet address or private key. Odds Data is an MCP product, not
+          The server never signs or sends transactions, and no tool takes a wallet address or private key. Holder and trade results include the
+          public wallet addresses and display names that Polymarket itself shows. Odds Data is an MCP product, not
           a public HTTP API.
         </P>
         <Callout title="Independent project">Not affiliated with or endorsed by Polymarket.</Callout>

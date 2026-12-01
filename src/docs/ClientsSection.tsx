@@ -89,7 +89,7 @@ export function ClientsSection() {
           <li>Save the file and quit Claude Desktop completely, then open it again. A configuration change is only read at start-up.</li>
           <li>
             Click the <B>Add files, connectors, and more</B> indicator in the chat box, point at <B>Connectors</B>, and choose{' '}
-            <B>Manage connectors</B>. <C>oddsdata</C> should be listed with its five tools.
+            <B>Manage connectors</B>. <C>oddsdata</C> should be listed with its thirteen tools.
           </li>
           <li>Ask a question that needs the data, for example:</li>
         </List>
@@ -118,7 +118,7 @@ export function ClientsSection() {
       <Sub id="cursor" title="Cursor">
         <P>
           Add the <A href="#shared-config">shared entry</A> to <C>~/.cursor/mcp.json</C> for every project, or to <C>.cursor/mcp.json</C> in
-          one project. Then open Cursor&apos;s MCP settings and check that <C>oddsdata</C> is enabled with its five tools.
+          one project. Then open Cursor&apos;s MCP settings and check that <C>oddsdata</C> is enabled with its thirteen tools.
         </P>
       </Sub>
 

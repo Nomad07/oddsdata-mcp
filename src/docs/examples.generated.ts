@@ -405,3 +405,475 @@ export const NOT_FOUND_ERROR_RESPONSE = `{
 
 export const VALIDATION_ERROR_RESPONSE = `Input validation error: Invalid arguments for tool get_market: Provide exactly one market identifier: either \`id\` or \`slug\`.`;
 
+
+// Added for v0.2.0: real results captured from the running server on 2026-12-01, shown pretty-printed.
+
+export const GET_ORDER_BOOK_RESPONSE = `{
+  "market": {
+    "id": "665374",
+    "slug": "will-the-us-invade-iran-before-2027",
+    "question": "Will the U.S. invade Iran before 2027?"
+  },
+  "outcome": {
+    "outcome": "yes",
+    "label": "Yes",
+    "tokenId": "55115078421062885512539156303747803058407616201213034911037320915726138659123"
+  },
+  "depth": 3,
+  "book": {
+    "timestamp": "2026-12-01T13:47:58.209Z",
+    "hash": "7f61d2210f11eefd05b80142a9858cae8f293e14",
+    "tickSize": 0.001,
+    "minOrderSize": 5,
+    "negRisk": false,
+    "lastTradePrice": 0.966
+  },
+  "summary": {
+    "bestBid": 0.032,
+    "bestAsk": 0.034,
+    "midpoint": 0.033,
+    "spread": 0.002,
+    "bidLevels": 32,
+    "askLevels": 119,
+    "bidSizeTotal": 2294809.85,
+    "askSizeTotal": 564434.11
+  },
+  "bids": [
+    {
+      "price": 0.032,
+      "size": 33047.99,
+      "cumulativeSize": 33047.99
+    },
+    {
+      "price": 0.031,
+      "size": 578.08,
+      "cumulativeSize": 33626.07
+    },
+    {
+      "price": 0.03,
+      "size": 56814.86,
+      "cumulativeSize": 90440.93
+    }
+  ],
+  "asks": [
+    {
+      "price": 0.034,
+      "size": 1213.32,
+      "cumulativeSize": 1213.32
+    },
+    {
+      "price": 0.035,
+      "size": 655,
+      "cumulativeSize": 1868.32
+    },
+    {
+      "price": 0.036,
+      "size": 966.5,
+      "cumulativeSize": 2834.82
+    }
+  ],
+  "truncated": true
+}`;
+
+export const GET_MARKET_PRICES_RESPONSE = `{
+  "requested": 2,
+  "succeeded": 2,
+  "failedCount": 0,
+  "markets": [
+    {
+      "requested": "will-the-us-invade-iran-before-2027",
+      "market": {
+        "id": "665374",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "question": "Will the U.S. invade Iran before 2027?"
+      },
+      "impliedProbabilityYes": 0.033,
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "55115078421062885512539156303747803058407616201213034911037320915726138659123",
+          "midpoint": 0.033,
+          "bestBid": 0.032,
+          "bestAsk": 0.034
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+          "midpoint": 0.967,
+          "bestBid": 0.966,
+          "bestAsk": 0.968
+        }
+      ]
+    },
+    {
+      "requested": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+      "market": {
+        "id": "703257",
+        "slug": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+        "question": "Will the US confirm that aliens exist before 2027?"
+      },
+      "impliedProbabilityYes": 0.0135,
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+          "midpoint": 0.0135,
+          "bestBid": 0.013,
+          "bestAsk": 0.014
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "7305630249804085635496399869905769372294302716159034447326228509068694952392",
+          "midpoint": 0.9865,
+          "bestBid": 0.986,
+          "bestAsk": 0.987
+        }
+      ]
+    }
+  ],
+  "failed": []
+}`;
+
+export const GET_MARKET_SPREAD_RESPONSE = `{
+  "requested": 2,
+  "succeeded": 2,
+  "failedCount": 0,
+  "markets": [
+    {
+      "requested": "will-the-us-invade-iran-before-2027",
+      "market": {
+        "id": "665374",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "question": "Will the U.S. invade Iran before 2027?"
+      },
+      "spreadYes": 0.002,
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "55115078421062885512539156303747803058407616201213034911037320915726138659123",
+          "spread": 0.002
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+          "spread": 0.002
+        }
+      ]
+    },
+    {
+      "requested": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+      "market": {
+        "id": "703257",
+        "slug": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+        "question": "Will the US confirm that aliens exist before 2027?"
+      },
+      "spreadYes": 0.001,
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+          "spread": 0.001
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "7305630249804085635496399869905769372294302716159034447326228509068694952392",
+          "spread": 0.001
+        }
+      ]
+    }
+  ],
+  "failed": []
+}`;
+
+export const GET_LAST_TRADE_PRICES_RESPONSE = `{
+  "requested": 2,
+  "succeeded": 2,
+  "failedCount": 0,
+  "markets": [
+    {
+      "requested": "will-the-us-invade-iran-before-2027",
+      "market": {
+        "id": "665374",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "question": "Will the U.S. invade Iran before 2027?"
+      },
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "55115078421062885512539156303747803058407616201213034911037320915726138659123",
+          "lastTradePrice": 0.032,
+          "lastTradeSide": "SELL"
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+          "lastTradePrice": 0.966,
+          "lastTradeSide": "SELL"
+        }
+      ]
+    },
+    {
+      "requested": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+      "market": {
+        "id": "703257",
+        "slug": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+        "question": "Will the US confirm that aliens exist before 2027?"
+      },
+      "outcomes": [
+        {
+          "outcome": "yes",
+          "label": "Yes",
+          "tokenId": "107505882767731489358349912513945399560393482969656700824895970500493757150417",
+          "lastTradePrice": 0.013,
+          "lastTradeSide": "SELL"
+        },
+        {
+          "outcome": "no",
+          "label": "No",
+          "tokenId": "7305630249804085635496399869905769372294302716159034447326228509068694952392",
+          "lastTradePrice": 0.987,
+          "lastTradeSide": "BUY"
+        }
+      ]
+    }
+  ],
+  "failed": []
+}`;
+
+export const GET_OPEN_INTEREST_RESPONSE = `{
+  "scope": "markets",
+  "requested": 2,
+  "succeeded": 2,
+  "failedCount": 0,
+  "markets": [
+    {
+      "requested": "will-the-us-invade-iran-before-2027",
+      "market": {
+        "id": "665374",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "question": "Will the U.S. invade Iran before 2027?"
+      },
+      "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+      "openInterestUsdc": 6304852.60493
+    },
+    {
+      "requested": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+      "market": {
+        "id": "703257",
+        "slug": "will-the-us-confirm-that-aliens-exist-before-2027-789-924-249",
+        "question": "Will the US confirm that aliens exist before 2027?"
+      },
+      "conditionId": "0x747dc809fb79e1b05be09c42d6179459a58de2ef3e40f02484a4e1260f741f75",
+      "openInterestUsdc": 8543686.851551
+    }
+  ],
+  "failed": []
+}`;
+
+export const GET_OPEN_INTEREST_GLOBAL_RESPONSE = `{
+  "scope": "global",
+  "openInterestUsdc": 302826222.001894
+}`;
+
+export const GET_MARKET_HOLDERS_RESPONSE = `{
+  "market": {
+    "id": "665374",
+    "slug": "will-the-us-invade-iran-before-2027",
+    "question": "Will the U.S. invade Iran before 2027?"
+  },
+  "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+  "limitPerOutcome": 2,
+  "outcomes": [
+    {
+      "outcome": "yes",
+      "label": "Yes",
+      "tokenId": "55115078421062885512539156303747803058407616201213034911037320915726138659123",
+      "holderCount": 2,
+      "holders": [
+        {
+          "wallet": "0x0a854897a06d4999e5b2dde5693609f1428ffe9d",
+          "shares": 1066378.989352,
+          "name": "TheQuietRisk",
+          "pseudonym": "Murky-Sleepiness",
+          "verified": false
+        },
+        {
+          "wallet": "0x696de7b6e43f45378f60402b9fccff9c7484f89d",
+          "shares": 925759.011314,
+          "name": "xm39",
+          "pseudonym": "Miniature-Parameter",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "outcome": "no",
+      "label": "No",
+      "tokenId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+      "holderCount": 2,
+      "holders": [
+        {
+          "wallet": "0xad96914d7762dac84ebbabafe366ae8ff24dd498",
+          "shares": 332939.580858,
+          "name": "0xAD96914D7762DAC84EbBABAfE366AE8ff24Dd49",
+          "pseudonym": "Detailed-Poison",
+          "verified": false
+        },
+        {
+          "wallet": "0xbaa2bcb5439e985ce4ccf815b4700027d1b92c73",
+          "shares": 274692.214409,
+          "name": "denizz",
+          "pseudonym": "Illustrious-Spectacles",
+          "verified": false
+        }
+      ]
+    }
+  ],
+  "hasMore": true,
+  "nextCursor": "eyJkYXRhIjp7InR5cGUiOiJob2xkZXJzIiwicGFyYW1zIjp7ImwiOjIsIm8iOjJ9fSwic2lnIjoiMzRkMDFlYzU0ZjdlZmRhMjdmZTE4ZDZmNjZjZmU0OTAifQ"
+}`;
+
+export const GET_PUBLIC_TRADES_RESPONSE = `{
+  "scope": "market",
+  "market": {
+    "id": "665374",
+    "slug": "will-the-us-invade-iran-before-2027",
+    "question": "Will the U.S. invade Iran before 2027?"
+  },
+  "count": 2,
+  "trades": [
+    {
+      "time": "2026-12-01T13:38:13.000Z",
+      "timestampMs": 1796132293000,
+      "side": "SELL",
+      "outcome": "No",
+      "outcomeIndex": 1,
+      "price": 0.966,
+      "shares": 200,
+      "valueUsdc": 193.2,
+      "assetId": "1910830010387565971650098373488592514702818137344973088263643820608151819241",
+      "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+      "market": {
+        "title": "Will the U.S. invade Iran before 2027?",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "eventSlug": "will-the-us-invade-iran-before-2027"
+      },
+      "trader": {
+        "wallet": "0x7dd0ef80b582891d0961ec9cfc65a4d8cae12b4b",
+        "name": "horatio",
+        "pseudonym": "Oblong-Revascularisation"
+      },
+      "transactionHash": "0xcb1b078b5301be02f89b0e1e85566c3a7a70f324d09dd0069340fb654de12dfc"
+    },
+    {
+      "time": "2026-12-01T13:29:02.000Z",
+      "timestampMs": 1796131742000,
+      "side": "SELL",
+      "outcome": "Yes",
+      "outcomeIndex": 0,
+      "price": 0.032,
+      "shares": 130,
+      "valueUsdc": 4.16,
+      "assetId": "55115078421062885512539156303747803058407616201213034911037320915726138659123",
+      "conditionId": "0x5db999fad322cea2914535aae5517060c3f80ad6d8c0231cde2124a434d16846",
+      "market": {
+        "title": "Will the U.S. invade Iran before 2027?",
+        "slug": "will-the-us-invade-iran-before-2027",
+        "eventSlug": "will-the-us-invade-iran-before-2027"
+      },
+      "trader": {
+        "wallet": "0x3ac612e9bc7e6bd549b05336b9cdec3af348783e",
+        "name": "Bullships14",
+        "pseudonym": "Misguided-Lava"
+      },
+      "transactionHash": "0x48ab39f3ce6679d48febccee1dc0750fa01c5cc1e9ce3787d10fd01f9c124863"
+    }
+  ],
+  "hasMore": true,
+  "nextCursor": "eyJkYXRhIjp7InR5cGUiOiJ0cmFkZXMiLCJwYXJhbXMiOnsibCI6MiwidHMiOjE3OTYxMzE3NDIsInNxIjoiOTgyODQxNzIwMDAxNzAxNzMwIiwiZCI6Mn19LCJzaWciOiI5MzQyNTNjZmUwZmVhMWFmYTBlMTkxOTZkY2Q3ZjU0MSJ9"
+}`;
+
+export const SEARCH_EVENTS_RESPONSE = `{
+  "query": "iran",
+  "count": 1,
+  "events": [
+    {
+      "id": "711714",
+      "slug": "israel-x-iran-ceasefire-continues-throughptptpt-20260716224448963",
+      "title": "Israel x Iran ceasefire continues through...?",
+      "category": null,
+      "active": true,
+      "closed": false,
+      "volume24h": 546134.4437170001,
+      "volume": 64597940.221858,
+      "liquidity": 472982.71316,
+      "marketCount": 53,
+      "openInterest": 2515779.466829,
+      "startDate": "2026-07-16T23:11:24.825515Z",
+      "endDate": "2026-12-31T20:29:00Z",
+      "tags": [
+        {
+          "id": "78",
+          "slug": "iran",
+          "label": "Iran"
+        },
+        {
+          "id": "180",
+          "slug": "israel",
+          "label": "Israel"
+        },
+        {
+          "id": "100265",
+          "slug": "geopolitics",
+          "label": "Geopolitics"
+        },
+        {
+          "id": "104064",
+          "slug": "israel-x-iran",
+          "label": "Israel x Iran"
+        },
+        {
+          "id": "104793",
+          "slug": "israel-election",
+          "label": "Israel Election"
+        },
+        {
+          "id": "104010",
+          "slug": "diplomacy-ceasefire",
+          "label": "Iran Ceasefire"
+        }
+      ],
+      "markets": [
+        {
+          "id": "3902370",
+          "slug": "israel-x-iran-ceasefire-continues-through-november-30",
+          "question": "Israel x Iran ceasefire continues through November 30?",
+          "closed": false,
+          "impliedProbabilityYes": 0.9965,
+          "volume24h": 223040.750942
+        },
+        {
+          "id": "6367369",
+          "slug": "israel-x-iran-ceasefire-continues-through-december-15",
+          "question": "Israel x Iran ceasefire continues through December 15?",
+          "closed": false,
+          "impliedProbabilityYes": 0.865,
+          "volume24h": 148804.599324
+        }
+      ],
+      "marketsTruncated": true
+    }
+  ],
+  "hasMore": true,
+  "nextCursor": "eyJvZmZzZXQiOjIsInBhZ2VTaXplIjoxfQ=="
+}`;

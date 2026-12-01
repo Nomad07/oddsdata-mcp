@@ -26,6 +26,21 @@ export function exactlyOneIdentifier(value: MarketIdentifier, ctx: z.core.$Refin
   }
 }
 
+/** Refinement: `id` and `slug` are both optional, but not together. */
+export function atMostOneIdentifier(value: MarketIdentifier, ctx: z.core.$RefinementCtx): void {
+  if (value.id !== undefined && value.slug !== undefined) {
+    ctx.addIssue({ code: 'custom', message: 'Provide either `id` or `slug`, not both.' });
+  }
+}
+
+/** A list of 1 to `max` market references: each a numeric ID, a slug, or a polymarket.com URL. */
+export const marketRefList = (min: number, max: number) =>
+  z
+    .array(z.string().trim().min(1))
+    .min(min)
+    .max(max)
+    .describe(`${min}-${max} market identifiers. Each is a numeric market ID, a market slug, or a polymarket.com URL.`);
+
 export function toFetchRequest(identifier: MarketIdentifier): FetchMarketRequest {
   if (identifier.id !== undefined) return { id: identifier.id };
   if (identifier.slug !== undefined) return { slug: identifier.slug };
