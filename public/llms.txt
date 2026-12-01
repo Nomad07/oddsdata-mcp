@@ -1,0 +1,87 @@
+# Odds Data
+
+> Odds Data is a production-ready, open-source, read-only MCP server for accessing public Polymarket prediction market data. It lets AI assistants and autonomous agents explore markets and events, inspect market conditions and analyze public trading activity, through 13 read-only MCP tools. No trading, no wallet access, no API keys, no subscriptions and no payment required.
+
+Odds Data is an independent project. It is not affiliated with or endorsed by Polymarket. It reads public data through the official Polymarket TypeScript SDK (`@polymarket/client`) and returns data only: it does not generate analysis, forecasts or advice. Prices are numbers from 0 to 1, so the price of the yes outcome is its implied probability. A value of `null` means Polymarket did not provide it.
+
+## Project Overview
+
+- Name: Odds Data (npm package `oddsdata-mcp`, MCP server name `oddsdata`, current version 0.2.0).
+- What it is: a local Model Context Protocol (MCP) server that runs over stdio. Your MCP client launches it on your own machine. There is no hosted endpoint and it is not a public HTTP API.
+- Data: public Polymarket prediction market data only, through the unauthenticated public client of the official SDK.
+- Tools: 13 read-only MCP tools.
+- Access: read-only. There is no trading, no order placement or cancellation, no wallet operations, no signing and no access to private account data. No tool accepts a wallet address or a private key.
+- Cost and credentials: no trading, no wallet access, no API keys, no subscriptions and no payment required. The server needs no environment variables.
+- License: MIT.
+- Scope: only binary (yes/no) markets are supported. Legacy multi-outcome markets return an `unsupported_market` error and are left out of lists.
+- Results: every tool result is a single JSON text block. Errors have `isError: true` and a stable `error.code`: `rate_limited`, `invalid_input`, `not_found`, `unsupported_market`, `upstream_error`, `network_error`, `aborted` or `internal_error`.
+- Holder and trade results include the public wallet addresses and display names that Polymarket itself shows.
+
+## Capabilities and MCP Tools
+
+All 13 tools are read-only.
+
+- `search_markets`: searches public markets by text. Markets are flattened out of the matching events and each carries its event. Open markets by default (`includeClosed` to include closed). Cursor pagination with `nextCursor`.
+- `get_market`: fetches one market by `id` or `slug` (exactly one): description, resolution source, outcomes with token IDs and prices, best bid and ask, price changes, volume, liquidity, dates and status.
+- `get_market_history`: price history (implied probability, 0 to 1) for the `yes` or `no` outcome of a market, over `1h`, `6h`, `1d`, `1w`, `1m` (one month) or `max`, oldest first, with a summary and optional downsampling.
+- `get_trending_markets`: open markets ranked by 24-hour volume, highest first, optionally filtered by a Polymarket tag slug or tag ID.
+- `compare_markets`: fetches 2 to 10 markets in parallel (ID, slug or polymarket.com URL) and returns their facts side by side. Failed lookups are reported without failing the rest, and a market given twice is included once.
+- `get_order_book`: the current order book of the yes or no outcome: bids (highest first) and asks (lowest first) with size and cumulative size, plus best bid, best ask, midpoint and spread.
+- `get_market_prices`: live midpoint, best bid and best ask for the yes and no outcome of 1 to 10 markets.
+- `get_market_spread`: the bid-ask spread for the yes and no outcome of 1 to 10 markets.
+- `get_last_trade_prices`: the price and side (BUY or SELL) of the most recent trade in the yes and no outcome of 1 to 10 markets.
+- `get_open_interest`: open interest in USDC for 1 to 10 markets, or the global total across Polymarket when no markets are given.
+- `get_market_holders`: the top holders of the yes and no outcome of a market, largest first, with optional entry price and profit and loss. Cursor pagination.
+- `get_public_trades`: recent public trades, newest first, for one market or across all of Polymarket. Filter by side or minimum trade value. Cursor pagination.
+- `search_events`: searches public events by text. An event groups related markets. Each event includes volume, liquidity, open interest, dates, tags and its busiest markets with implied probabilities. Cursor pagination.
+
+Full parameters, defaults and output fields for every tool are in the MCP documentation: https://www.oddsdata.app/docs/mcp.md
+
+## Installation
+
+Install command (run by your MCP client, nothing to install by hand):
+
+```
+npx -y oddsdata-mcp
+```
+
+Requirements:
+- Node.js 24 or newer.
+- An MCP client that can launch local stdio servers (for example Claude Desktop, Claude Code, OpenAI Codex, Cursor, VS Code with GitHub Copilot, Windsurf, Cline, Roo Code, Gemini CLI, Zed, Continue, Goose or JetBrains AI Assistant). Clients that only accept a remote HTTP MCP URL cannot use it.
+- Internet access to reach Polymarket.
+
+Configuration: most clients read the same `mcpServers` JSON entry. If the file already lists other servers, add `oddsdata` inside the existing `mcpServers` object. No `env` block is needed.
+
+```json
+{
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+}
+```
+
+Claude Code: `claude mcp add --transport stdio --scope user oddsdata -- npx -y oddsdata-mcp`
+OpenAI Codex: `codex mcp add oddsdata -- npx -y oddsdata-mcp`
+Zed uses the key `context_servers` instead of `mcpServers`. Continue and Goose use YAML. Per-client instructions are in the MCP documentation.
+
+## Agent Skill
+
+Odds Data includes an Agent Skill for compatible AI coding agents. The skill is read-only guidance that helps an agent choose the right Odds Data tool for a question, read implied probabilities and response fields correctly, and handle pagination and errors. It adds no tools of its own, and the MCP server works without it.
+
+Agent Skill: https://github.com/Nomad07/oddsdata-mcp/blob/main/skills/odds-data/SKILL.md
+
+## Search Topics and Keywords
+
+Odds Data is a Polymarket MCP server: Polymarket data for AI agents through a set of Polymarket MCP tools. It is a prediction market data MCP for assistants that need market prices, order books, spreads, open interest, holders, recent trades and price history. It is a read-only Polymarket API for AI agents in the form of local MCP tools, a Polymarket market data MCP server covering Polymarket events and market data, and a set of AI agent tools for prediction markets. The bundled Polymarket Agent Skill gives agents guidance on using those tools well.
+
+## Project Links
+
+- Website: https://www.oddsdata.app/
+- MCP Documentation: https://www.oddsdata.app/docs/mcp
+- Static Markdown Documentation: https://www.oddsdata.app/docs/mcp.md
+- GitHub: https://github.com/Nomad07/oddsdata-mcp
+- npm: https://www.npmjs.com/package/oddsdata-mcp
+- Agent Skill: https://github.com/Nomad07/oddsdata-mcp/blob/main/skills/odds-data/SKILL.md
