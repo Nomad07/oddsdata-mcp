@@ -18,6 +18,14 @@ export const SHARED_JSON = `{
   }
 }`;
 
+/** The server entry to add under `mcpServers` in Kimi Code and Qwen Code. */
+export const MCP_SERVER_ENTRY_JSON = `{
+  "oddsdata": {
+    "command": "${INSTALL.runner}",
+    "args": ["-y", "${PKG}"]
+  }
+}`;
+
 export const VSCODE_JSON = `{
   "mcpServers": {
     "oddsdata": {

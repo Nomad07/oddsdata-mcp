@@ -93,6 +93,8 @@ Odds Data is a local stdio MCP server, so it works with any MCP client that can 
 | Client | Where it is configured | Format |
 | --- | --- | --- |
 | Claude Desktop | `claude_desktop_config.json` | JSON (`mcpServers`) |
+| Kimi Code | `~/.kimi-code/mcp.json` | JSON (`mcpServers`) |
+| Qwen Code | `~/.qwen/settings.json` | JSON (`mcpServers`) |
 | Claude Code | `claude mcp add`, or `.mcp.json` | CLI, or JSON (`mcpServers`) |
 | OpenAI Codex | `~/.codex/config.toml`, or `codex mcp add` | TOML, or CLI |
 | Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | JSON (`mcpServers`) |
@@ -128,6 +130,30 @@ Client-specific notes. The entry is identical everywhere; only the file differs,
   1. Save the file and quit Claude Desktop completely, then open it again. A configuration change is only read at start-up.
   2. Click the **Add files, connectors, and more** indicator in the chat box, point at **Connectors**, and choose **Manage connectors**. `oddsdata` should be listed with its thirteen tools.
   3. Ask a question that needs the data, for example: `Use Odds Data to show the 5 most traded open prediction markets right now.`
+- **Kimi Code:** add this entry under `mcpServers` in `~/.kimi-code/mcp.json`. It uses the same command as every other client, `npx -y oddsdata-mcp`:
+
+  ```json
+  {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+  ```
+
+  Run `/mcp` inside Kimi Code to check the connection, and `/mcp-config` to manage the MCP configuration.
+- **Qwen Code:** add this entry under `mcpServers` in `~/.qwen/settings.json`. It uses the same command as every other client, `npx -y oddsdata-mcp`:
+
+  ```json
+  {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+  ```
+
+  Run `/mcp` inside Qwen Code to view and manage the connected MCP servers.
 - **Claude Code:** add the server with one command. `--scope user` makes it available in every project, and the `--` separates Claude's options from the server command:
 
   ```bash

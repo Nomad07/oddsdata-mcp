@@ -134,13 +134,15 @@ Launched by hand, the server prints one readiness line on stderr and then waits 
 
 ## Supported MCP clients
 
-Compatible with Claude Desktop and other MCP-compatible applications, AI agents, and clients - including future clients that support the Model Context Protocol (MCP).
+Compatible with Claude Desktop, Kimi Code, Qwen Code and other MCP-compatible applications, AI agents, and clients - including future clients that support the Model Context Protocol (MCP).
 
 Odds Data is a local stdio MCP server, so it works with any MCP client that can launch a local server process. The clients below have setup instructions here, and they all document support for local stdio servers. The list is not exhaustive. Each registers the server in its own place, but all of them run the same command and use the same key, `oddsdata`. None needs a remote endpoint, and Odds Data has none.
 
 | Client | Where it is configured | Format |
 | --- | --- | --- |
 | Claude Desktop | `claude_desktop_config.json` | JSON (`mcpServers`) |
+| Kimi Code | `~/.kimi-code/mcp.json` | JSON (`mcpServers`) |
+| Qwen Code | `~/.qwen/settings.json` | JSON (`mcpServers`) |
 | Claude Code | `claude mcp add`, or `.mcp.json` | CLI, or JSON (`mcpServers`) |
 | OpenAI Codex | `~/.codex/config.toml`, or `codex mcp add` | TOML, or CLI |
 | Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | JSON (`mcpServers`) |

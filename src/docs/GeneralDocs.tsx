@@ -112,8 +112,8 @@ export function GeneralDocs() {
             launch local stdio servers.
           </li>
           <li>
-            <A href="/docs/mcp#supported-clients">Supported MCP Clients</A> has the configuration for Claude Desktop, Claude Code, Codex,
-            Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI, Zed, Continue, Goose, JetBrains AI Assistant and other clients.
+            <A href="/docs/mcp#supported-clients">Supported MCP Clients</A> has the configuration for Claude Desktop, Kimi Code, Qwen Code,
+            Claude Code, Codex, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI, Zed, Continue, Goose, JetBrains AI Assistant and other clients.
           </li>
           <li>
             <A href="/docs/mcp#agent-skill">The Agent Skill</A> gives an AI agent guidance on choosing the right tool and reading the

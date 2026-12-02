@@ -7,6 +7,7 @@ import {
   CONTINUE_YAML,
   GENERIC_STDIO,
   GOOSE_YAML,
+  MCP_SERVER_ENTRY_JSON,
   PROMPT_VERIFY,
   SHARED_JSON,
   VSCODE_JSON,
@@ -17,6 +18,8 @@ import {
 export const CLIENT_NAV = [
   { id: 'shared-config', label: 'Shared configuration' },
   { id: 'claude-desktop', label: 'Claude Desktop' },
+  { id: 'kimi-code', label: 'Kimi Code' },
+  { id: 'qwen-code', label: 'Qwen Code' },
   { id: 'claude-code', label: 'Claude Code' },
   { id: 'codex', label: 'OpenAI Codex' },
   { id: 'cursor', label: 'Cursor' },
@@ -36,6 +39,8 @@ const link = (id: string, label: string) => <A href={`#${id}`}>{label}</A>;
 
 const CLIENT_ROWS: ReactNode[][] = [
   [link('claude-desktop', 'Claude Desktop'), <C>claude_desktop_config.json</C>, 'JSON (mcpServers)'],
+  [link('kimi-code', 'Kimi Code'), <C>~/.kimi-code/mcp.json</C>, 'JSON (mcpServers)'],
+  [link('qwen-code', 'Qwen Code'), <C>~/.qwen/settings.json</C>, 'JSON (mcpServers)'],
   [link('claude-code', 'Claude Code'), <C>claude mcp add, or .mcp.json</C>, 'CLI, or JSON (mcpServers)'],
   [link('codex', 'OpenAI Codex'), <C>~/.codex/config.toml, or codex mcp add</C>, 'TOML, or CLI'],
   [link('cursor', 'Cursor'), <C>~/.cursor/mcp.json or .cursor/mcp.json</C>, 'JSON (mcpServers)'],
@@ -94,6 +99,28 @@ export function ClientsSection() {
           <li>Ask a question that needs the data, for example:</li>
         </List>
         <CodeBlock lang="text" title="Prompt" code={PROMPT_VERIFY} />
+      </Sub>
+
+      <Sub id="kimi-code" title="Kimi Code">
+        <P>
+          Add this entry under <C>mcpServers</C> in <C>~/.kimi-code/mcp.json</C>. It uses the same command as every other client,{' '}
+          <C>npx -y oddsdata-mcp</C>:
+        </P>
+        <CodeBlock lang="json" title="~/.kimi-code/mcp.json (entry under mcpServers)" code={MCP_SERVER_ENTRY_JSON} />
+        <P>
+          Run <C>/mcp</C> inside Kimi Code to check the connection, and <C>/mcp-config</C> to manage the MCP configuration.
+        </P>
+      </Sub>
+
+      <Sub id="qwen-code" title="Qwen Code">
+        <P>
+          Add this entry under <C>mcpServers</C> in <C>~/.qwen/settings.json</C>. It uses the same command as every other client,{' '}
+          <C>npx -y oddsdata-mcp</C>:
+        </P>
+        <CodeBlock lang="json" title="~/.qwen/settings.json (entry under mcpServers)" code={MCP_SERVER_ENTRY_JSON} />
+        <P>
+          Run <C>/mcp</C> inside Qwen Code to view and manage the connected MCP servers.
+        </P>
       </Sub>
 
       <Sub id="claude-code" title="Claude Code">

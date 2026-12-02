@@ -30,6 +30,10 @@ export function Home() {
 
       <InstallTerminal />
 
+      <p className="mt-3 text-[12px] leading-normal text-pretty text-subtle">
+        Works with Claude Desktop, Kimi Code, Qwen Code, and many other MCP-compatible AI clients.
+      </p>
+
       <div className="mt-[18px] border-t border-line pt-1">
         <DocsLinks />
       </div>
