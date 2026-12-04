@@ -1,41 +1,5 @@
 import { Check, Copy } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState } from 'react';
 import { INSTALL, INSTALL_COMMAND } from '@/config/site';
-
-async function writeClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    // Fallback for contexts where the async clipboard API is blocked (e.g. iframes).
-    const el = document.createElement('textarea');
-    el.value = text;
-    el.setAttribute('readonly', '');
-    el.style.position = 'fixed';
-    el.style.opacity = '0';
-    document.body.appendChild(el);
-    el.select();
-    const ok = document.execCommand('copy');
-    el.remove();
-    return ok;
-  }
-}
-
-function useCopy(text: string, resetMs = 2000) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const copy = useCallback(async () => {
-    if (!(await writeClipboard(text))) return;
-    setCopied(true);
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setCopied(false), resetMs);
-  }, [text, resetMs]);
-
-  return { copied, copy };
-}
 
 /** Syntax-highlighted command, built from the INSTALL config. */
 function Command() {
@@ -60,9 +24,12 @@ function Command() {
   );
 }
 
+/**
+ * The home page is static HTML with no React in the browser, so this component has no state: the Copy button is
+ * wired up by src/home-enhance.ts through the data-copy-* attributes, and its "copied" look is driven entirely by the
+ * `data-copied` attribute that script sets (see the data-[copied=true] classes below).
+ */
 export function InstallTerminal() {
-  const { copied, copy } = useCopy(INSTALL_COMMAND);
-
   return (
     <div className="group relative isolate w-full text-left">
       {/* Restrained glow behind the card */}
@@ -89,20 +56,14 @@ export function InstallTerminal() {
 
           <button
             type="button"
-            onClick={copy}
-            aria-label={copied ? 'Command copied' : 'Copy installation command'}
-            className={`relative inline-flex h-8 min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium tracking-[0.01em] transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] after:absolute after:-inset-1.5 after:content-[''] ${
-              copied
-                ? 'border-success/50 bg-success/10 text-success'
-                : 'border-line-raised bg-surface-raised text-muted hover:border-accent hover:bg-accent/15 hover:text-accent-hover'
-            }`}
+            data-copy-button
+            data-copy-text={INSTALL_COMMAND}
+            aria-label="Copy installation command"
+            className="group/copy relative inline-flex h-8 min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line-raised bg-surface-raised px-2.5 text-xs font-medium tracking-[0.01em] text-muted transition-[color,background-color,border-color,transform] duration-200 not-data-[copied=true]:hover:border-accent not-data-[copied=true]:hover:bg-accent/15 not-data-[copied=true]:hover:text-accent-hover active:scale-[0.97] data-[copied=true]:border-success/50 data-[copied=true]:bg-success/10 data-[copied=true]:text-success after:absolute after:-inset-1.5 after:content-['']"
           >
-            {copied ? (
-              <Check className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
-            ) : (
-              <Copy className="size-3.5" aria-hidden="true" />
-            )}
-            <span>{copied ? 'Copied' : 'Copy'}</span>
+            <Copy className="size-3.5 group-data-[copied=true]/copy:hidden" aria-hidden="true" />
+            <Check className="hidden size-3.5 group-data-[copied=true]/copy:block" strokeWidth={2.5} aria-hidden="true" />
+            <span data-copy-label>Copy</span>
           </button>
         </div>
 
@@ -112,9 +73,7 @@ export function InstallTerminal() {
         </div>
       </section>
 
-      <span className="sr-only" role="status" aria-live="polite">
-        {copied ? 'Installation command copied to clipboard' : ''}
-      </span>
+      <span className="sr-only" role="status" aria-live="polite" data-copy-status />
     </div>
   );
 }

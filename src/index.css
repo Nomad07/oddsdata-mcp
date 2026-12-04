@@ -1,9 +1,58 @@
 @import 'tailwindcss';
 
+/* Self-hosted web fonts (latin subset, variable weight): same-origin, no third-party stylesheet in front of the first paint. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/dm-sans-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+}
+
+/* Metric-matched fallbacks: text laid out before a web font arrives takes the same space, so the swap does not move anything. */
+@font-face {
+  font-family: 'DM Sans Fallback';
+  src: local('Arial');
+  size-adjust: 105.96%;
+  ascent-override: 93.62%;
+  descent-override: 29.26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial');
+  size-adjust: 111.63%;
+  ascent-override: 88.15%;
+  descent-override: 26.16%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'JetBrains Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono');
+  size-adjust: 99.98%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 @theme {
-  --font-sans: 'DM Sans', ui-sans-serif, sans-serif;
-  --font-display: 'Space Grotesk', 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', Menlo, ui-monospace, monospace;
+  --font-sans: 'DM Sans', 'DM Sans Fallback', ui-sans-serif, sans-serif;
+  --font-display: 'Space Grotesk', 'Space Grotesk Fallback', 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', Menlo, ui-monospace, monospace;
 
   --color-ink: #f0f4fc;
   --color-ink-2: #d8e6f5;

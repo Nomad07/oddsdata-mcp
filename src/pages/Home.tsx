@@ -8,7 +8,7 @@ export function Home() {
   return (
     <section
       aria-label="Install the Odds Data MCP server"
-      className="animate-rise rounded-[14px] border border-line-raised bg-surface p-[22px] shadow-[0_1px_3px_rgb(0_0_0/0.35),0_0_0_1px_var(--color-line)]"
+      className="rounded-[14px] border border-line-raised bg-surface p-[22px] shadow-[0_1px_3px_rgb(0_0_0/0.35),0_0_0_1px_var(--color-line)]"
     >
       <p className="text-[13.5px] leading-relaxed text-pretty text-ink-2">
         {SITE.description} Includes an{' '}
