@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/docs", "destination": "/index.html" },
-    { "source": "/docs/", "destination": "/index.html" },
-    { "source": "/docs/mcp", "destination": "/index.html" },
-    { "source": "/docs/mcp/", "destination": "/index.html" }
+    { "source": "/docs", "destination": "/app.html" },
+    { "source": "/docs/", "destination": "/app.html" },
+    { "source": "/docs/mcp", "destination": "/app.html" },
+    { "source": "/docs/mcp/", "destination": "/app.html" }
   ]
 }
