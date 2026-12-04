@@ -24,6 +24,22 @@ export function Footer() {
           ))}
         </div>
       </div>
+      <div className="mt-1 flex justify-center">
+        <a
+          href="https://launchpoly.com/?ref=beOZT68HVlw57o7FdVke04DwK4u4BLkw"
+          target="_blank"
+          rel="noopener"
+          data-launchpoly="beOZT68HVlw57o7FdVke04DwK4u4BLkw"
+          className="relative after:pointer-events-none after:absolute after:top-0 after:left-0 after:h-9 after:w-[120px] after:rounded-[9px] after:shadow-[inset_0_0_0_2px_#2d3a4d]"
+        >
+          <img
+            src="https://launchpoly.com/api/badges/claim/beOZT68HVlw57o7FdVke04DwK4u4BLkw.svg?theme=dark&size=small"
+            alt="Featured on LaunchPoly"
+            width="120"
+            height="36"
+          />
+        </a>
+      </div>
       <p className="mt-1.5 w-full text-[11px] leading-normal text-subtle opacity-70">
         &copy; {SITE.copyrightYear} {SITE.copyrightName}. All rights reserved.
       </p>
