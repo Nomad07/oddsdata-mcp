@@ -1,7 +1,7 @@
 /**
  * The only JavaScript the home page runs: the Copy button on the install command. The home page is static HTML (see
  * scripts/prerender.mjs, which inlines this file), so there is no framework and no hydration. The markup carries the
- * state: `data-copied="true"` on the button switches its colors and icon in CSS, and the label, aria-label and the
+ * state: `data-copied="true"` on the button switches its colors in CSS, and the label, aria-label and the
  * live region are updated here.
  */
 const RESET_MS = 2000;
@@ -35,7 +35,7 @@ if (button) {
     if (copied) button.dataset.copied = 'true';
     else delete button.dataset.copied;
     button.setAttribute('aria-label', copied ? 'Command copied' : 'Copy installation command');
-    if (label) label.textContent = copied ? 'Copied' : 'Copy';
+    if (label) label.textContent = copied ? 'Copied \u2713' : 'Copy';
     if (status) status.textContent = copied ? 'Installation command copied to clipboard' : '';
   };
 

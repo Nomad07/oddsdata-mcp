@@ -12,17 +12,14 @@ export function Layout({ subtitle, children }: { subtitle: string; children: Rea
     <>
       <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col gap-7 px-5 pt-[52px] pb-10">
         <header className="flex flex-col gap-[5px]">
-          <a
-            href="/"
-            aria-label={`${SITE.name} home`}
-            title="Home"
-            className="flex w-fit items-center gap-[11px] transition-opacity hover:opacity-75"
-          >
-            <LogoMark />
+          <div className="flex w-fit items-center gap-[11px]">
+            <a href="/" aria-label={`${SITE.name} home`} title="Home" className="transition-opacity hover:opacity-75">
+              <LogoMark />
+            </a>
             <h1 className="font-display text-[23px] leading-[1.15] font-bold tracking-[-0.03em] text-ink">
               {SITE.name}
             </h1>
-          </a>
+          </div>
           <p className="pl-[45px] text-[13.5px] leading-normal text-subtle">{subtitle}</p>
         </header>
         {children}

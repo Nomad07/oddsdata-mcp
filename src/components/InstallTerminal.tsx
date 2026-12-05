@@ -1,11 +1,10 @@
-import { Check, Copy } from 'lucide-react';
 import { INSTALL, INSTALL_COMMAND } from '@/config/site';
 
 /** Syntax-highlighted command, built from the INSTALL config. */
 function Command() {
   return (
     <code className="font-mono text-[13.5px] leading-none whitespace-nowrap sm:text-[15px]">
-      <span aria-hidden="true" className="mr-3 text-subtle select-none">
+      <span aria-hidden="true" className="mr-3 text-success select-none">
         $
       </span>
       <span className="text-success">{INSTALL.runner}</span>
@@ -16,10 +15,6 @@ function Command() {
         </span>
       ))}{' '}
       <span className="text-ink">{INSTALL.packageName}</span>
-      <span
-        aria-hidden="true"
-        className="ml-1.5 inline-block h-[1.05em] w-[0.5em] translate-y-[0.2em] animate-caret bg-accent/80"
-      />
     </code>
   );
 }
@@ -43,7 +38,7 @@ export function InstallTerminal() {
         className="overflow-hidden rounded-[14px] border border-line-raised bg-[linear-gradient(180deg,#0e1b30_0%,#0a1424_100%)] shadow-[0_24px_48px_-24px_rgb(0_0_0/0.7),0_2px_6px_rgb(0_0_0/0.35),inset_0_1px_0_rgb(255_255_255/0.05)] transition-[border-color,box-shadow] duration-300 group-hover:border-accent/40 group-focus-within:border-accent/40"
       >
         {/* Header */}
-        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-white/[0.025] py-2.5 pr-2.5 pl-4">
+        <div className="grid min-h-[53px] grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-white/[0.025] py-2.5 pr-2.5 pl-4">
           <div className="flex items-center gap-1.5" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-[#ff5f57]/80" />
             <span className="size-2.5 rounded-full bg-[#febc2e]/80" />
@@ -59,10 +54,8 @@ export function InstallTerminal() {
             data-copy-button
             data-copy-text={INSTALL_COMMAND}
             aria-label="Copy installation command"
-            className="group/copy relative inline-flex h-8 min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-line-raised bg-surface-raised px-2.5 text-xs font-medium tracking-[0.01em] text-muted transition-[color,background-color,border-color,transform] duration-200 not-data-[copied=true]:hover:border-accent not-data-[copied=true]:hover:bg-accent/15 not-data-[copied=true]:hover:text-accent-hover active:scale-[0.97] data-[copied=true]:border-success/50 data-[copied=true]:bg-success/10 data-[copied=true]:text-success after:absolute after:-inset-1.5 after:content-['']"
+            className="relative inline-flex cursor-pointer items-center justify-center rounded-[5px] border border-line-raised bg-surface-raised px-[11px] py-1 text-[11.5px] leading-[normal] font-medium text-muted transition-[color,background-color,border-color,transform] duration-200 not-data-[copied=true]:hover:border-accent not-data-[copied=true]:hover:bg-accent/15 not-data-[copied=true]:hover:text-accent-hover active:scale-[0.97] data-[copied=true]:border-success/50 data-[copied=true]:bg-success/10 data-[copied=true]:text-success after:absolute after:-inset-1.5 after:content-['']"
           >
-            <Copy className="size-3.5 group-data-[copied=true]/copy:hidden" aria-hidden="true" />
-            <Check className="hidden size-3.5 group-data-[copied=true]/copy:block" strokeWidth={2.5} aria-hidden="true" />
             <span data-copy-label>Copy</span>
           </button>
         </div>
