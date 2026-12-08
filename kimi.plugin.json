@@ -1,0 +1,22 @@
+{
+  "name": "oddsdata-mcp",
+  "version": "0.2.0",
+  "description": "MCP server providing public Polymarket prediction market data for AI models.",
+  "keywords": ["mcp", "model-context-protocol", "polymarket", "prediction-markets", "ai", "read-only"],
+  "homepage": "https://github.com/Nomad07/oddsdata-mcp",
+  "license": "MIT",
+  "skills": "./skills/",
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  },
+  "interface": {
+    "displayName": "Odds Data",
+    "shortDescription": "Read-only Polymarket prediction market data for AI models.",
+    "longDescription": "Odds Data is a read-only MCP server that gives AI models and agents structured access to public Polymarket data. No trading, no wallet and no API keys.",
+    "developerName": "Nomad07",
+    "websiteURL": "https://www.oddsdata.app"
+  }
+}

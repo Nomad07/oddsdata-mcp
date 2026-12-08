@@ -1,0 +1,13 @@
+{
+  "name": "oddsdata-mcp",
+  "version": "0.2.0",
+  "displayName": "Odds Data",
+  "description": "MCP server providing public Polymarket prediction market data for AI models.",
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  },
+  "skills": "skills"
+}
