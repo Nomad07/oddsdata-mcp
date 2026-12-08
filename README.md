@@ -239,7 +239,6 @@ Most of these clients (Claude Desktop, Kimi Code, Qwen Code, Claude Code, Cursor
 
 Client-specific notes:
 
-- **Claude Desktop:** open Settings, Developer, Edit Config. Quit and reopen the app after saving, then check Connectors for `oddsdata` and its thirteen tools.
 - **Claude Code:** `claude mcp add --transport stdio --scope user oddsdata -- npx -y oddsdata-mcp`. Check with `claude mcp list` or `/mcp`.
 - **VS Code (GitHub Copilot):** the same object goes in `~/.copilot/mcp-config.json` or a workspace-root `.mcp.json`. VS Code's examples add `"type": "stdio"` to the entry. `.vscode/mcp.json` (a `servers` key) belongs to VS Code's deprecated Local harness.
 - **Windsurf:** use Open MCP config file in Cascade, then refresh.
