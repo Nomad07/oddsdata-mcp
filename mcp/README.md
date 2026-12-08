@@ -199,7 +199,7 @@ Kimi Code reads MCP servers from `~/.kimi-code/mcp.json`. Add the server under `
 }
 ```
 
-Save the file and restart Kimi Code. Run `/mcp` to check the connection, and `/mcp-config` to manage the MCP configuration.
+Save the file, then run `/reload` or start a new Kimi Code session. Run `/mcp` to check the connection, and `/mcp-config` to manage the MCP configuration.
 
 The repository also ships a native plugin manifest, `kimi.plugin.json`, which declares the same `oddsdata` server and the Odds Data Agent Skill. To use it instead of editing the file, run `/plugins install https://github.com/Nomad07/oddsdata-mcp` inside Kimi Code.
 
@@ -224,7 +224,7 @@ The repository also ships a native extension manifest, `qwen-extension.json`, wh
 
 ### Shared configuration
 
-Most of these clients (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI and JetBrains AI Assistant) read the same `mcpServers` JSON object. The entry is identical everywhere; only the file differs. If the file already lists other servers, add `oddsdata` inside the existing `mcpServers` object. No `env` block is needed.
+Most of these clients (Claude Desktop, Kimi Code, Qwen Code, Claude Code, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI and JetBrains AI Assistant) read the same `mcpServers` JSON object. The entry is identical everywhere; only the file differs. If the file already lists other servers, add `oddsdata` inside the existing `mcpServers` object. No `env` block is needed.
 
 ```json
 {
