@@ -1,0 +1,3 @@
+node_modules/
+# Build output: the unpacked staging copy and the packed .mcpb. Rebuild with `npm run build`.
+dist/

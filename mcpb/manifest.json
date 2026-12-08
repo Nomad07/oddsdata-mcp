@@ -1,0 +1,101 @@
+{
+  "manifest_version": "0.3",
+  "name": "oddsdata-mcp",
+  "display_name": "Odds Data",
+  "version": "0.2.0",
+  "description": "MCP server providing public Polymarket prediction market data for AI models.",
+  "long_description": "Odds Data is a read-only MCP server that gives AI models and agents structured access to public Polymarket data: market and event search, market details, historical probabilities, trending markets, comparisons, order books, prices, spreads, open interest, top holders and recent public trades. No trading, no wallet, no private keys and no API keys. Independent project. Not affiliated with or endorsed by Polymarket.",
+  "author": {
+    "name": "Nomad07",
+    "url": "https://github.com/Nomad07"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Nomad07/oddsdata-mcp.git"
+  },
+  "homepage": "https://www.oddsdata.app",
+  "documentation": "https://www.oddsdata.app/docs/mcp",
+  "support": "https://github.com/Nomad07/oddsdata-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "search_markets",
+      "description": "Search public Polymarket prediction markets by text. Returns matching markets (flattened from events) with outcomes, implied probabilities, volume, liquidity and status. Paginate with `nextCursor`: no markets are skipped between pages. Read-only."
+    },
+    {
+      "name": "get_market",
+      "description": "Fetch one Polymarket market by ID or slug (exactly one). Returns the question, description, outcomes with token IDs and prices, volume, liquidity, dates and status. Read-only."
+    },
+    {
+      "name": "get_market_history",
+      "description": "Historical price (implied probability, 0-1) for the yes or no outcome of a Polymarket market, by ID or slug. Points are oldest first and may be unevenly spaced: read `resolutionSeconds` on each point. Read-only."
+    },
+    {
+      "name": "get_trending_markets",
+      "description": "Currently open Polymarket markets ranked by 24-hour trading volume (highest first), optionally filtered by category/tag. Read-only."
+    },
+    {
+      "name": "compare_markets",
+      "description": "Fetch 2-10 Polymarket markets in parallel and return their facts side by side: question, outcomes, implied probabilities, 24h price change, volume, liquidity and status. Lookups that fail are listed under `failed` without failing the others. A market given more than once (for example by slug and by ID) is included once. Returns data only, no analysis. Read-only."
+    },
+    {
+      "name": "get_order_book",
+      "description": "Current public order book for the yes or no outcome of a Polymarket market, by ID or slug. Bids (highest first) and asks (lowest first) with price, size in shares and cumulative size, plus best bid, best ask, midpoint and spread. Prices are 0-1. Read-only."
+    },
+    {
+      "name": "get_market_prices",
+      "description": "Live prices for 1-10 Polymarket markets: for the yes and no outcome of each, the midpoint, best bid and best ask (all 0-1), read from the order book rather than the cached market record. The yes midpoint is the implied probability. Lookups that fail are listed under `failed` without failing the others. Read-only."
+    },
+    {
+      "name": "get_market_spread",
+      "description": "Current bid-ask spread (best ask minus best bid, in price units 0-1) for the yes and no outcome of 1-10 Polymarket markets. A wide spread means a thin or uncertain market. Lookups that fail are listed under `failed` without failing the others. Read-only."
+    },
+    {
+      "name": "get_last_trade_prices",
+      "description": "Price and side (BUY or SELL) of the most recent trade in the yes and no outcome of 1-10 Polymarket markets. The price is null for an outcome that has never traded. Lookups that fail are listed under `failed` without failing the others. Read-only."
+    },
+    {
+      "name": "get_open_interest",
+      "description": "Open interest in USDC: the total value of positions currently held. Pass 1-10 markets (ID, slug or polymarket.com URL) for per-market figures, or omit `markets` for the global total across Polymarket. Lookups that fail are listed under `failed` without failing the others. Read-only."
+    },
+    {
+      "name": "get_market_holders",
+      "description": "Top holders of the yes and no outcome of a Polymarket market, by ID or slug, ordered by shares held (largest first). Each holder has a public wallet address, display name and share count; optionally entry price and profit and loss. Paginate with `nextCursor`. Public data only. Read-only."
+    },
+    {
+      "name": "get_public_trades",
+      "description": "Recent public trades, newest first: for one market (by ID or slug), or across all of Polymarket when no market is given. Each trade has time, side, outcome, price, shares, value in USDC and a public trader wallet and display name. Filter by side or minimum size. Paginate with `nextCursor`. Read-only."
+    },
+    {
+      "name": "search_events",
+      "description": "Search public Polymarket events by text. An event groups related markets (for example every candidate in one election). Returns each event with its volume, liquidity, open interest, dates, tags and its busiest markets with implied probabilities. Use search_markets instead to get individual markets. Paginate with `nextCursor`. Read-only."
+    }
+  ],
+  "keywords": [
+    "polymarket",
+    "prediction-markets",
+    "mcp",
+    "market-data",
+    "read-only"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32"
+    ],
+    "runtimes": {
+      "node": ">=20"
+    }
+  }
+}

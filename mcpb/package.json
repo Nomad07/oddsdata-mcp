@@ -1,0 +1,19 @@
+{
+  "name": "oddsdata-mcpb",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Build tooling for the Odds Data Claude Desktop Extension (.mcpb). Not published. The extension itself is the oddsdata-mcp server in ../mcp, unchanged.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs test"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.2"
+  }
+}
