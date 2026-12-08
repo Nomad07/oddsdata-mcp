@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "oddsdata-mcp",
   "display_name": "Odds Data",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server providing public Polymarket prediction market data for AI models.",
   "long_description": "Odds Data is a read-only MCP server that gives AI models and agents structured access to public Polymarket data: market and event search, market details, historical probabilities, trending markets, comparisons, order books, prices, spreads, open interest, top holders and recent public trades. No trading, no wallet, no private keys and no API keys. Independent project. Not affiliated with or endorsed by Polymarket.",
   "author": {

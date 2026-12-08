@@ -1,6 +1,6 @@
 {
   "name": "oddsdata-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read-only prediction market data for AI models, over MCP (stdio).",
   "license": "MIT",
   "homepage": "https://www.oddsdata.app",

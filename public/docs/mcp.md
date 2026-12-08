@@ -1,6 +1,6 @@
 # Odds Data MCP Documentation
 
-Odds Data brings public Polymarket prediction market data to AI assistants and agents through 13 read-only tools. It is a standard Model Context Protocol (MCP) server that runs locally over stdio. This document describes Odds Data MCP v0.2.0.
+Odds Data brings public Polymarket prediction market data to AI assistants and agents through 13 read-only tools. It is a standard Model Context Protocol (MCP) server that runs locally over stdio. This document describes Odds Data MCP v0.2.1.
 
 > **Independent project.** Odds Data is not affiliated with or endorsed by Polymarket.
 
@@ -81,7 +81,7 @@ node dist/index.js
 Launched by hand, the server prints one readiness line on stderr and then waits for a client on stdin. Nothing is printed to stdout except protocol messages.
 
 ```text
-[oddsdata] info: oddsdata 0.2.0 running on stdio (read-only)
+[oddsdata] info: oddsdata 0.2.1 running on stdio (read-only)
 ```
 
 ## Supported MCP clients

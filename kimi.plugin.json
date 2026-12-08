@@ -1,6 +1,6 @@
 {
   "name": "oddsdata-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "MCP server providing public Polymarket prediction market data for AI models.",
   "keywords": ["mcp", "model-context-protocol", "polymarket", "prediction-markets", "ai", "read-only"],
   "homepage": "https://github.com/Nomad07/oddsdata-mcp",

@@ -6,7 +6,7 @@ Odds Data is an independent project. It is not affiliated with or endorsed by Po
 
 ## Project Overview
 
-- Name: Odds Data (npm package `oddsdata-mcp`, MCP server name `oddsdata`, current version 0.2.0).
+- Name: Odds Data (npm package `oddsdata-mcp`, MCP server name `oddsdata`, current version 0.2.1).
 - What it is: a local Model Context Protocol (MCP) server that runs over stdio. Your MCP client launches it on your own machine. There is no hosted endpoint and it is not a public HTTP API.
 - Data: public Polymarket prediction market data only, through the unauthenticated public client of the official SDK.
 - Tools: 13 read-only MCP tools.

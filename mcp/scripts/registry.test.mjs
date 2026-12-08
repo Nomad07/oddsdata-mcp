@@ -88,7 +88,7 @@ test('one version everywhere: server, package.json, package-lock.json and server
   const pkg = json('../package.json');
   const lock = json('../package-lock.json');
   const registry = json('../../server.json');
-  assert.equal(pkg.version, '0.2.0');
+  assert.equal(pkg.version, '0.2.1');
   assert.equal(serverInfo.version, pkg.version);
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[''].version, pkg.version);

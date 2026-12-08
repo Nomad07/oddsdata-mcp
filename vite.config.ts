@@ -114,4 +114,9 @@ export default defineConfig({
   preview: {
     allowedHosts: true,
   },
+  css: {
+    postcss: {
+      plugins: [],
+    },
+  },
 });
