@@ -159,6 +159,69 @@ Odds Data is a local stdio MCP server, so it works with any MCP client that can 
 
 Every client launches the server with `npx -y oddsdata-mcp`, which needs Node.js 24 or newer.
 
+### Claude Desktop
+
+Claude Desktop reads its MCP servers from `claude_desktop_config.json`. Open it from **Settings, Developer, Edit Config** in the Claude menu, or edit it directly:
+
+| System | File |
+| --- | --- |
+| macOS | `~/Library/Application Support/Claude/claude_desktop_config.json` |
+| Windows | `%APPDATA%\Claude\claude_desktop_config.json` |
+| Linux | `~/.config/Claude/claude_desktop_config.json` |
+
+Add the server below. If the file already lists other servers, add `oddsdata` inside the existing `mcpServers` object instead of replacing it.
+
+```json
+{
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+}
+```
+
+Save the file, then quit Claude Desktop completely and open it again. The configuration is only read at start-up. To check the connection, click **Add files, connectors, and more** in the chat box, point at **Connectors**, and choose **Manage connectors**: `oddsdata` should be listed with its thirteen tools. Then ask, for example: `Use Odds Data to show the 5 most traded open prediction markets right now.`
+
+### Kimi Code
+
+Kimi Code reads MCP servers from `~/.kimi-code/mcp.json`. Add the server under `mcpServers`, inside the existing object if the file already has other servers:
+
+```json
+{
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+}
+```
+
+Save the file and restart Kimi Code. Run `/mcp` to check the connection, and `/mcp-config` to manage the MCP configuration.
+
+The repository also ships a native plugin manifest, `kimi.plugin.json`, which declares the same `oddsdata` server and the Odds Data Agent Skill. To use it instead of editing the file, run `/plugins install https://github.com/Nomad07/oddsdata-mcp` inside Kimi Code.
+
+### Qwen Code
+
+Qwen Code reads MCP servers from `~/.qwen/settings.json`. Add the server under `mcpServers`, next to any other settings the file already contains:
+
+```json
+{
+  "mcpServers": {
+    "oddsdata": {
+      "command": "npx",
+      "args": ["-y", "oddsdata-mcp"]
+    }
+  }
+}
+```
+
+Save the file and restart Qwen Code. Run `/mcp` to view and manage the connected MCP servers.
+
+The repository also ships a native extension manifest, `qwen-extension.json`, which declares the same `oddsdata` server and the Odds Data Agent Skill. To use it instead of editing the file, run `qwen extensions install https://github.com/Nomad07/oddsdata-mcp` and restart Qwen Code.
+
 ### Shared configuration
 
 Most of these clients (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI and JetBrains AI Assistant) read the same `mcpServers` JSON object. The entry is identical everywhere; only the file differs. If the file already lists other servers, add `oddsdata` inside the existing `mcpServers` object. No `env` block is needed.
