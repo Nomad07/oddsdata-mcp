@@ -26,6 +26,21 @@ export const MCP_SERVER_ENTRY_JSON = `{
   }
 }`;
 
+/** The GitHub repository and the latest published release. Keep the version in step with the manifests. */
+export const REPO_URL = 'https://github.com/Nomad07/oddsdata-mcp';
+
+export const RELEASE = {
+  version: '0.2.1',
+  tagUrl: `${REPO_URL}/releases/tag/v0.2.1`,
+  mcpbFile: 'oddsdata-mcp-0.2.1.mcpb',
+  mcpbUrl: `${REPO_URL}/releases/download/v0.2.1/oddsdata-mcp-0.2.1.mcpb`,
+} as const;
+
+/** Native Kimi Code plugin install (reads kimi.plugin.json) and Qwen Code extension install (reads qwen-extension.json). */
+export const KIMI_PLUGIN_INSTALL = `/plugins install ${REPO_URL}`;
+export const QWEN_EXTENSION_INSTALL = `qwen extensions install ${REPO_URL}`;
+export const QWEN_EXTENSION_INSTALL_IN_APP = `/extensions install ${REPO_URL}`;
+
 export const VSCODE_JSON = `{
   "mcpServers": {
     "oddsdata": {

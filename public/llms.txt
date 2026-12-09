@@ -46,7 +46,7 @@ npx -y oddsdata-mcp
 ```
 
 Requirements:
-- Node.js 24 or newer.
+- Node.js 24 or newer (not needed for the Claude Desktop extension, which bundles the server and uses the Node.js built into Claude Desktop).
 - An MCP client that can launch local stdio servers (for example Claude Desktop, Kimi Code, Qwen Code, Claude Code, OpenAI Codex, Cursor, VS Code with GitHub Copilot, Windsurf, Cline, Roo Code, Gemini CLI, Zed, Continue, Goose or JetBrains AI Assistant). Clients that only accept a remote HTTP MCP URL cannot use it.
 - Internet access to reach Polymarket.
 
@@ -63,8 +63,9 @@ Configuration: most clients read the same `mcpServers` JSON entry. If the file a
 }
 ```
 
-Kimi Code: add the `oddsdata` entry under `mcpServers` in `~/.kimi-code/mcp.json`. Run `/mcp` to check the connection and `/mcp-config` to manage MCP configuration.
-Qwen Code: add the `oddsdata` entry under `mcpServers` in `~/.qwen/settings.json`. Run `/mcp` to view and manage connected MCP servers.
+Claude Desktop (two options, use one): (1) Desktop Extension, macOS and Windows, no Node.js install needed. Download `oddsdata-mcp-0.2.1.mcpb` from https://github.com/Nomad07/oddsdata-mcp/releases/tag/v0.2.1 (direct link: https://github.com/Nomad07/oddsdata-mcp/releases/download/v0.2.1/oddsdata-mcp-0.2.1.mcpb). In Claude Desktop go to Settings > Desktop app > Manage next to Extensions (older layout: Settings > Extensions) > Advanced settings > Extension Developer > Install Extension..., select the `.mcpb` file and follow the prompts. Check with the + button in the chat box > Connectors (thirteen tools). Update by installing a newer `.mcpb` the same way. (2) Manual: add the shared `oddsdata` entry to `claude_desktop_config.json` (macOS `~/Library/Application Support/Claude/claude_desktop_config.json`, Windows `%APPDATA%\Claude\claude_desktop_config.json`, Linux `~/.config/Claude/claude_desktop_config.json`), then quit Claude Desktop completely and open it again.
+Kimi Code (two options, use one): (1) Native plugin from `kimi.plugin.json`, which also installs the Agent Skill. Run `/plugins install https://github.com/Nomad07/oddsdata-mcp` (latest release, currently v0.2.1), then `/reload` or `/new`. Check with `/plugins info oddsdata-mcp` and `/mcp`; the skill is `/skill:oddsdata-mcp:odds-data`. (2) Manual: add the `oddsdata` entry under `mcpServers` in `~/.kimi-code/mcp.json` and start a new session (`/new`). Run `/mcp` to check the connection and `/mcp-config` to manage MCP configuration.
+Qwen Code (two options, use one): (1) Native extension from `qwen-extension.json`, which also installs the Agent Skill. Run `qwen extensions install https://github.com/Nomad07/oddsdata-mcp` (latest release, currently v0.2.1) and restart Qwen Code, or run `/extensions install https://github.com/Nomad07/oddsdata-mcp` inside Qwen Code (no restart). Check with `qwen extensions list`, `/mcp` and `/skills`; update with `qwen extensions update oddsdata-mcp`. (2) Manual: add the `oddsdata` entry under `mcpServers` in `~/.qwen/settings.json` and restart Qwen Code. Run `/mcp` to view and manage connected MCP servers.
 Claude Code: `claude mcp add --transport stdio --scope user oddsdata -- npx -y oddsdata-mcp`
 OpenAI Codex: `codex mcp add oddsdata -- npx -y oddsdata-mcp`
 Zed uses the key `context_servers` instead of `mcpServers`. Continue and Goose use YAML. Per-client instructions are in the MCP documentation.

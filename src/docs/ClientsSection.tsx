@@ -7,8 +7,12 @@ import {
   CONTINUE_YAML,
   GENERIC_STDIO,
   GOOSE_YAML,
+  KIMI_PLUGIN_INSTALL,
   MCP_SERVER_ENTRY_JSON,
   PROMPT_VERIFY,
+  QWEN_EXTENSION_INSTALL,
+  QWEN_EXTENSION_INSTALL_IN_APP,
+  RELEASE,
   SHARED_JSON,
   VSCODE_JSON,
   ZED_JSON,
@@ -38,9 +42,9 @@ export const CLIENT_NAV = [
 const link = (id: string, label: string) => <A href={`#${id}`}>{label}</A>;
 
 const CLIENT_ROWS: ReactNode[][] = [
-  [link('claude-desktop', 'Claude Desktop'), <C>claude_desktop_config.json</C>, 'JSON (mcpServers)'],
-  [link('kimi-code', 'Kimi Code'), <C>~/.kimi-code/mcp.json</C>, 'JSON (mcpServers)'],
-  [link('qwen-code', 'Qwen Code'), <C>~/.qwen/settings.json</C>, 'JSON (mcpServers)'],
+  [link('claude-desktop', 'Claude Desktop'), <C>Desktop Extension (.mcpb), or claude_desktop_config.json</C>, 'Extension, or JSON (mcpServers)'],
+  [link('kimi-code', 'Kimi Code'), <C>/plugins install, or ~/.kimi-code/mcp.json</C>, 'Plugin, or JSON (mcpServers)'],
+  [link('qwen-code', 'Qwen Code'), <C>qwen extensions install, or ~/.qwen/settings.json</C>, 'Extension, or JSON (mcpServers)'],
   [link('claude-code', 'Claude Code'), <C>claude mcp add, or .mcp.json</C>, 'CLI, or JSON (mcpServers)'],
   [link('codex', 'OpenAI Codex'), <C>~/.codex/config.toml, or codex mcp add</C>, 'TOML, or CLI'],
   [link('cursor', 'Cursor'), <C>~/.cursor/mcp.json or .cursor/mcp.json</C>, 'JSON (mcpServers)'],
@@ -60,7 +64,7 @@ export function ClientsSection() {
   return (
     <Section id="supported-clients" title="Supported MCP Clients">
       <P>
-        Compatible with Claude Desktop and other MCP-compatible applications, AI agents, and clients - including future clients that support the Model Context Protocol (MCP).
+        Compatible with Claude Desktop, Kimi Code, Qwen Code and other MCP-compatible applications, AI agents, and clients - including future clients that support the Model Context Protocol (MCP).
       </P>
       <P>
         Odds Data is a local stdio MCP server, so it works with any MCP client that can launch a local server process. The clients below
@@ -72,10 +76,11 @@ export function ClientsSection() {
 
       <Sub id="shared-config" title="Shared configuration">
         <P>
-          Most of these clients (Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI and JetBrains AI
+          Most of these clients (Claude Desktop, Kimi Code, Qwen Code, Claude Code, Cursor, VS Code, Windsurf, Cline, Roo Code, Gemini CLI and JetBrains AI
           Assistant) read the same <C>mcpServers</C> JSON object. The entry is identical everywhere; only the file differs, so the
           sections below name the file and do not repeat it. Every client launches the server with <C>npx -y oddsdata-mcp</C>, which needs
-          Node.js 24 or newer.
+          Node.js 24 or newer. The one exception is the Claude Desktop extension, which bundles the server and uses the Node.js built into
+          Claude Desktop.
         </P>
         <CodeBlock lang="json" title="mcpServers entry" code={SHARED_JSON} />
         <P>
@@ -85,10 +90,48 @@ export function ClientsSection() {
       </Sub>
 
       <Sub id="claude-desktop" title="Claude Desktop">
+        <P>Claude Desktop can run Odds Data in two ways. Use one of them, not both, so the server is not listed twice.</P>
         <P>
-          Open <B>Settings, Developer, Edit Config</B> from the Claude menu, which opens <C>claude_desktop_config.json</C>. It lives at{' '}
-          <C>~/Library/Application Support/Claude/claude_desktop_config.json</C> on macOS, <C>%APPDATA%\Claude\claude_desktop_config.json</C>{' '}
-          on Windows and <C>~/.config/Claude/claude_desktop_config.json</C> on Linux. Add the <A href="#shared-config">shared entry</A>.
+          <B>Option 1: Desktop Extension (.mcpb).</B> A ready-to-install package of Odds Data. It bundles the server and runs on the Node.js
+          built into Claude Desktop, so you do not need to install Node.js. It supports macOS and Windows.
+        </P>
+        <List ordered>
+          <li>
+            Download{' '}
+            <A href={RELEASE.mcpbUrl} external>
+              {RELEASE.mcpbFile}
+            </A>{' '}
+            from the{' '}
+            <A href={RELEASE.tagUrl} external>
+              v{RELEASE.version} release
+            </A>
+            . To check the download, compare its SHA-256 hash with the matching line in the release&apos;s <C>SHA256SUMS</C> (
+            <C>{`shasum -a 256 ${RELEASE.mcpbFile}`}</C> on macOS, <C>{`Get-FileHash .\\${RELEASE.mcpbFile} -Algorithm SHA256`}</C> in Windows
+            PowerShell).
+          </li>
+          <li>
+            In Claude Desktop, go to <B>Settings, Desktop app</B> and select <B>Manage</B> next to <B>Extensions</B> (in the older layout:{' '}
+            <B>Settings, Extensions</B>).
+          </li>
+          <li>
+            Click <B>Advanced settings</B>, find the <B>Extension Developer</B> section, and click <B>Install Extension...</B>.
+          </li>
+          <li>Select the downloaded .mcpb file and follow the prompts.</li>
+          <li>
+            To check the connection, click the <B>+</B> button at the bottom of the chat box and choose <B>Connectors</B>: Odds Data should
+            be listed with its thirteen tools. Then ask a question that needs the data, for example:
+          </li>
+        </List>
+        <CodeBlock lang="text" title="Prompt" code={PROMPT_VERIFY} />
+        <P>
+          Extensions that are not from Claude&apos;s directory are not updated automatically. To update, download the newer .mcpb from the
+          latest release and install it the same way.
+        </P>
+        <P>
+          <B>Option 2: manual configuration (JSON).</B> Open <B>Settings, Developer, Edit Config</B> from the Claude menu, which opens{' '}
+          <C>claude_desktop_config.json</C>. It lives at <C>~/Library/Application Support/Claude/claude_desktop_config.json</C> on macOS,{' '}
+          <C>%APPDATA%\Claude\claude_desktop_config.json</C> on Windows and <C>~/.config/Claude/claude_desktop_config.json</C> on Linux. Add
+          the <A href="#shared-config">shared entry</A>.
         </P>
         <List ordered>
           <li>Save the file and quit Claude Desktop completely, then open it again. A configuration change is only read at start-up.</li>
@@ -96,30 +139,83 @@ export function ClientsSection() {
             Click the <B>Add files, connectors, and more</B> indicator in the chat box, point at <B>Connectors</B>, and choose{' '}
             <B>Manage connectors</B>. <C>oddsdata</C> should be listed with its thirteen tools.
           </li>
-          <li>Ask a question that needs the data, for example:</li>
+          <li>Ask a question that needs the data, for example the same prompt as above.</li>
         </List>
-        <CodeBlock lang="text" title="Prompt" code={PROMPT_VERIFY} />
       </Sub>
 
       <Sub id="kimi-code" title="Kimi Code">
+        <P>Kimi Code can install Odds Data as a native plugin, or you can add the server to its MCP configuration file by hand. Use one of them, not both.</P>
         <P>
-          Add this entry under <C>mcpServers</C> in <C>~/.kimi-code/mcp.json</C>. It uses the same command as every other client,{' '}
-          <C>npx -y oddsdata-mcp</C>:
+          <B>Option 1: native plugin.</B> The repository ships a plugin manifest, <C>kimi.plugin.json</C>, which declares the <C>oddsdata</C>{' '}
+          MCP server and the Odds Data Agent Skill. Inside Kimi Code, run:
+        </P>
+        <CodeBlock lang="text" title="Kimi Code" code={KIMI_PLUGIN_INSTALL} />
+        <P>
+          This installs the latest GitHub release, currently v{RELEASE.version}. To pin that version, use{' '}
+          <C>{RELEASE.tagUrl}</C> instead. Plugin changes only apply after you run <C>/reload</C> or start a new session with <C>/new</C>. The
+          plugin&apos;s server is started with <C>npx -y oddsdata-mcp</C>, so Node.js 24 or newer is needed.
+        </P>
+        <List>
+          <li>
+            <C>/plugins info oddsdata-mcp</C> shows the plugin details and any diagnostics.
+          </li>
+          <li>
+            <C>/mcp</C> lists the MCP servers in the session and their connection status.
+          </li>
+          <li>
+            The Agent Skill is available as <C>/skill:oddsdata-mcp:odds-data</C>.
+          </li>
+          <li>
+            <C>/plugins</C> opens the plugin manager. In its Installed tab you can disable or remove the plugin, and press Enter to update it
+            when an update is available. <C>/plugins mcp disable oddsdata-mcp oddsdata</C> turns off only the server (then run <C>/reload</C>).
+          </li>
+        </List>
+        <P>
+          <B>Option 2: manual configuration (JSON).</B> Add this entry under <C>mcpServers</C> in <C>~/.kimi-code/mcp.json</C>. It uses the
+          same command as every other client, <C>npx -y oddsdata-mcp</C>:
         </P>
         <CodeBlock lang="json" title="~/.kimi-code/mcp.json (entry under mcpServers)" code={MCP_SERVER_ENTRY_JSON} />
         <P>
-          Run <C>/mcp</C> inside Kimi Code to check the connection, and <C>/mcp-config</C> to manage the MCP configuration.
+          Save the file, then start a new Kimi Code session (<C>/new</C>). Run <C>/mcp</C> to check the connection, and <C>/mcp-config</C> to
+          manage the MCP configuration.
         </P>
       </Sub>
 
       <Sub id="qwen-code" title="Qwen Code">
+        <P>Qwen Code can install Odds Data as a native extension, or you can add the server to its settings file by hand. Use one of them, not both.</P>
         <P>
-          Add this entry under <C>mcpServers</C> in <C>~/.qwen/settings.json</C>. It uses the same command as every other client,{' '}
-          <C>npx -y oddsdata-mcp</C>:
+          <B>Option 1: native extension.</B> The repository ships an extension manifest, <C>qwen-extension.json</C>, which declares the{' '}
+          <C>oddsdata</C> MCP server and the Odds Data Agent Skill. Install it from a terminal:
+        </P>
+        <CodeBlock lang="bash" title="Terminal" code={QWEN_EXTENSION_INSTALL} />
+        <P>
+          This installs the latest GitHub release, currently v{RELEASE.version}. Restart Qwen Code afterwards, because changes made with{' '}
+          <C>qwen extensions</C> commands only reach running sessions on restart. Inside Qwen Code you can instead run{' '}
+          <C>{QWEN_EXTENSION_INSTALL_IN_APP}</C>, which takes effect immediately without a restart. The extension&apos;s server is started with{' '}
+          <C>npx -y oddsdata-mcp</C>, so Node.js 24 or newer is needed.
+        </P>
+        <List>
+          <li>
+            <C>qwen extensions list</C> shows the installed extension with its MCP server and skill.
+          </li>
+          <li>
+            <C>/mcp</C> views and manages the connected MCP servers.
+          </li>
+          <li>
+            <C>/skills</C> lists the available skills, including the Odds Data Agent Skill.
+          </li>
+          <li>
+            Qwen Code installs a copy of the extension, so run <C>qwen extensions update oddsdata-mcp</C> to get a newer release.{' '}
+            <C>qwen extensions disable oddsdata-mcp</C> and <C>qwen extensions uninstall oddsdata-mcp</C> turn it off or remove it.
+          </li>
+        </List>
+        <P>
+          <B>Option 2: manual configuration (JSON).</B> Add this entry under <C>mcpServers</C> in <C>~/.qwen/settings.json</C>. It uses the
+          same command as every other client, <C>npx -y oddsdata-mcp</C>:
         </P>
         <CodeBlock lang="json" title="~/.qwen/settings.json (entry under mcpServers)" code={MCP_SERVER_ENTRY_JSON} />
         <P>
-          Run <C>/mcp</C> inside Qwen Code to view and manage the connected MCP servers.
+          Save the file and restart Qwen Code. Run <C>/mcp</C> to view and manage the connected MCP servers.
         </P>
       </Sub>
 
